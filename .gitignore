@@ -7,3 +7,5 @@ env/
 .DS_Store
 killer-saas-docs/
 audio_cache/
+cloudflare/dist/
+.wrangler/

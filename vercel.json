@@ -1,15 +1,6 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "app.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "app.py"
-    }
+  "redirects": [
+    { "source": "/", "destination": "https://pharmacie-de-garde.jpkamara.workers.dev/", "permanent": true },
+    { "source": "/:chemin(.*)", "destination": "https://pharmacie-de-garde.jpkamara.workers.dev/:chemin", "permanent": true }
   ]
 }

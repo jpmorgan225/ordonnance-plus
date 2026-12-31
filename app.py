@@ -10,7 +10,7 @@ from outils.lieux import LIEUX, QUARTIERS, cle, km
 
 load_dotenv()
 ICI = os.path.dirname(os.path.abspath(__file__))
-SITE = os.getenv("SITE_URL", "https://ordonnance-plus.vercel.app").rstrip("/")
+SITE = os.getenv("SITE_URL", "https://pharmacie-de-garde.jpkamara.workers.dev").rstrip("/")
 charge = lambda f: json.load(open(os.path.join(ICI, "data", f), encoding="utf-8"))
 GARDE, CARTE = charge("garde.json"), charge("pharmacies.json")
 UNPPCI = "https://www.unppci.org/"
