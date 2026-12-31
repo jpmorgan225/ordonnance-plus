@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr" data-moment="jour"{% if s %} data-fin="{{ s.fin }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block titre %}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{% endblock %}">
+{% if chemin == '/404' %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ SITE }}{{ chemin }}">{% endif %}
+
+<meta property="og:title" content="{{ self.titre() }}"><meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_CI"><meta property="og:url" content="{{ SITE }}{{ chemin }}">
+<meta property="og:image" content="{{ SITE }}/static/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var h=new Date().getUTCHours();var n=h>=19||h<6;document.documentElement.dataset.moment=n?'nuit':'jour';document.write('<meta name="theme-color" content="'+(n?'#0b1736':'#bfe4f0')+'">')})()</script>
+<link rel="preload" href="/static/polices/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css?v={{ V }}">
+<link rel="icon" href="/static/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/icone.png"><link rel="manifest" href="/manifest.webmanifest">
+{% block tete %}{% endblock %}
+</head>
+<body class="{% block classe %}{% endblock %}">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="haut"><a class="marque" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2h7v6.5H22v7h-6.500V22h-7v-6.500H2v-7h6.500z"/></svg>Ordonnance+</a></header>
+<main id="contenu">{% block corps %}{% endblock %}</main>
+<footer class="bas">
+<p><strong>Urgence vitale : SAMU <a href="tel:185">185</a>, pompiers <a href="tel:180">180</a>.</strong></p>
+<p>Site indépendant, sans lien avec l'État ni l'Ordre des pharmaciens. Il ne remplace pas l'avis d'un pharmacien ou d'un médecin.</p>
+<p><a href="/sources">Nos sources et vos données</a></p>
+</footer>
+<script src="/static/site.js?v={{ V }}" defer></script>
+</body></html>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}Pharmacie de garde {{ nom }} aujourd'hui{% if s %} (jusqu'au {{ s.fin|jour(semaine=False) }}){% endif %}{% endblock %}
+{% block desc %}{% if ici %}{{ ici|length }} pharmacie{{ 's' if ici|length > 1 }} de garde {{ a }} jusqu'au {{ s.fin|jour(an=True) }} : {{ ici[:3]|map(attribute='nom')|join(', ') }}. Téléphone, repère et itinéraire.{% else %}Pharmacies de garde les plus proches et pharmacies {{ a }} : téléphone, repère et itinéraire.{% endif %}{% endblock %}
+{% block tete %}<script type="application/ld+json">{% set items = [] %}{% for p in ici %}{% set _ = items.append({"@type":"ListItem","position":loop.index,"item":{"@type":"Pharmacy","name":p.nom,"telephone":"+225"~p.tel[0] if p.tel else none,"address":{"@type":"PostalAddress","streetAddress":p.repere,"addressLocality":LIEUX[p.lieu][0],"addressCountry":"CI"}}}) %}{% endfor %}{{ {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pharmacies de garde","item":SITE~"/"},{"@type":"ListItem","position":2,"name":nom,"item":SITE~chemin}]}] + ([{"@type":"ItemList","name":"Pharmacies de garde "~a,"numberOfItems":ici|length,"itemListElement":items}] if ici else [])}|tojson }}</script>{% endblock %}
+{% block classe %}lieu{% endblock %}
+{% block corps %}
+<section class="entete"><div class="large"><p class="fil"><a href="/">Toutes les villes</a>{% if parent %} <span aria-hidden="true">/</span> <a href="/pharmacie-de-garde/{{ parent }}">{{ LIEUX[parent][0] }}</a>{% endif %}</p>
+<h1>Pharmacie de garde {{ a }}</h1>{{ m.etat() }}</div><canvas class="croix" width="324" height="324" data-croix aria-hidden="true"></canvas></section>
+<div class="large">
+<section id="resultats" data-resultats hidden tabindex="-1"></section>
+<div data-liste>
+{% if ici %}<section class="bloc"><h2 class="vh">De garde {{ a }}</h2><div class="liste">{% for p in ici %}{{ m.carte(p, commune=parent is not none) }}{% endfor %}</div></section>
+{% elif s %}<p class="vide">Aucune pharmacie {{ a }} dans notre liste cette semaine. Il peut y en avoir une dans la <a href="{{ UNPPCI }}" rel="noopener">liste complète du syndicat</a>.{% if pres %} Voici les plus proches :{% endif %}</p>{% endif %}
+{% if pres %}<section class="bloc">{% if ici %}<h2>De garde à côté</h2>{% endif %}<div class="liste">{% for p in pres %}{{ m.carte(p) }}{% endfor %}</div><p class="petit">Distances à vol d'oiseau depuis le centre.</p></section>{% endif %}
+</div>
+{{ m.localiser('Trier depuis ma position') }}
+{{ m.prudence() }}
+{% if quartiers %}<section class="bloc"><h2>Par quartier</h2><ul class="puces">{% for q in quartiers %}<li><a href="/pharmacie-de-garde/{{ q }}">{{ QUARTIERS[q][0] }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% if autres %}<section class="bloc"><h2>Les autres pharmacies {{ a }}</h2><p class="petit">{{ total }} pharmacie{{ 's' if total > 1 }} repérée{{ 's' if total > 1 }} sur la carte OpenStreetMap. Elles ne sont pas dans notre liste de garde : à voir en journée.</p>
+<ul class="simples">{% for p in autres %}<li><a rel="noopener" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ p.lat }},{{ p.lon }}">{{ p.nom }}</a></li>{% endfor %}</ul></section>{% endif %}
+<section class="bloc"><h2>Autres {{ 'communes' if abidjan else 'villes' }}</h2><ul class="puces">{% for x, v in LIEUX.items() if v[5] == abidjan and x != slug and x != parent %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul></section>
+</div>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}Pharmacie de garde aujourd'hui à Abidjan et en Côte d'Ivoire{% endblock %}
+{% block desc %}{% if s %}{{ nb }} pharmacies de garde du {{ s.debut|jour }} au {{ s.fin|jour(an=True) }} : téléphone, repère et itinéraire, de la plus proche à la plus éloignée.{% else %}Trouvez une pharmacie de garde près de vous à Abidjan et en Côte d'Ivoire.{% endif %}{% endblock %}
+{% block classe %}accueil{% endblock %}
+{% block tete %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Ordonnance+","url":SITE~"/","inLanguage":"fr"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quand change la garde ?","acceptedAnswer":{"@type":"Answer","text":"Chaque samedi matin. Une pharmacie de garde le reste jusqu'au vendredi suivant."}},{"@type":"Question","name":"Une pharmacie de garde est-elle ouverte la nuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, elle assure la permanence la nuit, le dimanche et les jours fériés. Appelez avant de partir."}}]}]}|tojson }}</script>{% endblock %}
+{% block corps %}
+<section class="scene"><div class="ciel" aria-hidden="true"><i class="astre"></i></div>
+<div class="large scene-texte">{{ m.etat() }}<h1>La pharmacie de garde la plus proche</h1>{{ m.localiser() }}</div>
+<div class="decor">{% include 'rue.svg' %}<canvas class="croix" width="324" height="324" data-croix aria-hidden="true"></canvas></div></section>
+<div class="large">
+<section id="resultats" data-resultats hidden tabindex="-1"></section>
+<section class="bloc"><h2>Choisir une commune</h2>
+<ul class="villes">{% for x, v in LIEUX.items() if v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}"><b>{{ v[0] }}</b><span>{% if compte[x] %}{{ compte[x] }} de garde{% else %}à côté{% endif %}</span></a></li>{% endfor %}</ul>
+<h3 class="sous">Quartiers d'Abidjan</h3>
+<ul class="puces">{% for x, v in QUARTIERS.items() %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
+<h3 class="sous">Autres villes</h3>
+<ul class="puces">{% for x, v in LIEUX.items() if not v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul></section>
+<section class="bloc questions"><h2>Bon à savoir</h2>
+<details><summary>Quand change la garde ?</summary><p>Chaque samedi matin. Une pharmacie de garde le reste jusqu'au vendredi suivant.</p></details>
+<details><summary>Une pharmacie de garde est-elle ouverte la nuit ?</summary><p>Oui, elle assure la permanence la nuit, le dimanche et les jours fériés. Appelez avant de partir.</p></details>
+<details><summary>D'où vient cette liste ?</summary>{{ m.prudence() }}</details></section>
+</div>{% endblock %}

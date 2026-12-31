@@ -1,0 +1,1697 @@
+{
+ "maj": "2026-12-31",
+ "semaines": [
+  {
+   "debut": "2026-12-12",
+   "fin": "2026-12-18",
+   "source": "AMAT-CI",
+   "url": "https://amatci.tresor.gouv.ci/wp-content/uploads/2026/12/DECEMBRE-2026-Samedi-12-au-Vendredi-18-Decembre-2026.pdf",
+   "pharmacies": [
+    {
+     "nom": "Pharmacie Saint Francois Danga",
+     "lieu": "abobo",
+     "tel": [
+      "0788677869",
+      "0565460576"
+     ],
+     "repere": "Carrefour Terre Rouge sur L’Axe N’Dotre stade Olympique",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Forum",
+     "lieu": "adjame",
+     "tel": [
+      "2720381364",
+      "2720381386"
+     ],
+     "repere": "À L’Interieur du Forum des Marches D’Adjamé",
+     "lat": 5.34577,
+     "lon": -4.02663
+    },
+    {
+     "nom": "Pharmacie Saint Uriel",
+     "lieu": "adjame",
+     "tel": [
+      "0748831066",
+      "0102297272"
+     ],
+     "repere": "Carrefour de la Residence Paillet extension (à L’Entree) route du Zoo-Williamsville",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché d'Anyama",
+     "lieu": "anyama",
+     "tel": [
+      "2723558230",
+      "0506246365"
+     ],
+     "repere": "",
+     "lat": 5.49543,
+     "lon": -4.05192
+    },
+    {
+     "nom": "Pharmacie du Chateau Anyama",
+     "lieu": "anyama",
+     "tel": [
+      "0758172991",
+      "0102818749"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Rond Point du CHU de Treichville",
+     "lieu": "attecoube",
+     "tel": [
+      "2521015947",
+      "0707324376"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Nouvelle Pharmacie Nissi",
+     "lieu": "bingerville",
+     "tel": [
+      "2722401904",
+      "0787316648",
+      "0758338848"
+     ],
+     "repere": "Cité Feh Kesse sur la nouvelle voie goudronnée, 300 M après L’école maternelle la Prunelle",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Amaryllis",
+     "lieu": "bingerville",
+     "tel": [
+      "0141178292",
+      "2724308608"
+     ],
+     "repere": "Bingerville derrière le jardin botanique. Cités SPIAC, Opes 1, S 3 I, gare de taxi",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Akandje",
+     "lieu": "bingerville",
+     "tel": [
+      "0172750101",
+      "0506391655",
+      "0700779670"
+     ],
+     "repere": "Bingerville Akandje 2 en face du marché non loin des Sociétés Promotions Performers",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Idureil",
+     "lieu": "bingerville",
+     "tel": [
+      "0555740618",
+      "0749379573"
+     ],
+     "repere": "Bingerville Koffikro carrefour Bassamoise non loin de cote D’Ivoire Energie",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Route d'Abatta",
+     "lieu": "cocody",
+     "tel": [
+      "0702288222",
+      "2724340339"
+     ],
+     "repere": "Route D’Abatta cité du Port Autonome D’Abidjan",
+     "lat": 5.36431,
+     "lon": -3.92693
+    },
+    {
+     "nom": "Pharmacie des Cités Synacassci",
+     "lieu": "cocody",
+     "tel": [
+      "0758141405",
+      "2522001315"
+     ],
+     "repere": "Riviera 3 Synacassci route de M’Badon",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Nouvelle Pharmacie Rue Ministre",
+     "lieu": "cocody",
+     "tel": [
+      "2722595667",
+      "0769165615",
+      "0504584456"
+     ],
+     "repere": "Riviera Palmeraie, rue Ministre, derrière la Bicici Palmeraie",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Mont Carmel",
+     "lieu": "cocody",
+     "tel": [
+      "2722500758",
+      "0103424283"
+     ],
+     "repere": "Riviera les Rosiers 5e Programme à Proximite de L’hôtel Bellecote",
+     "lat": 5.38571,
+     "lon": -3.96886
+    },
+    {
+     "nom": "Pharmacie Saints Come Et Damien",
+     "lieu": "cocody",
+     "tel": [
+      "0779445467",
+      "0758094756"
+     ],
+     "repere": "Riviera Bonoumin Operation Laurier 6",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Saint Joseph",
+     "lieu": "cocody",
+     "tel": [
+      "0779760577",
+      "0546000444",
+      "0142057576"
+     ],
+     "repere": "Rue des Jardins face Clinique les Bleuets",
+     "lat": 5.3745,
+     "lon": -3.95274
+    },
+    {
+     "nom": "Pharmacie les Tulipes",
+     "lieu": "cocody",
+     "tel": [
+      "2722425017"
+     ],
+     "repere": "II Plateaux BD Latrille, Espace Santa Maria, face Mosquee D’Aghien",
+     "lat": 5.38294,
+     "lon": -3.99308
+    },
+    {
+     "nom": "Pharmacie les Arums",
+     "lieu": "cocody",
+     "tel": [
+      "2722506640",
+      "0758171619"
+     ],
+     "repere": "Cocody II Plateaux 8e Tranche, carrefour BCEAO sur la Grande voie Menant à la CNPS",
+     "lat": 5.39558,
+     "lon": -3.97709
+    },
+    {
+     "nom": "Pharmacie Sainte Harmony",
+     "lieu": "cocody",
+     "tel": [
+      "2722523997"
+     ],
+     "repere": "Quartier Djibi, voie Principale, 400 M après terminus bus 82 – 81, près du super marché Discount",
+     "lat": 5.40307,
+     "lon": -3.98089
+    },
+    {
+     "nom": "Pharmacie Notre Dame d'Afrique",
+     "lieu": "marcory",
+     "tel": [
+      "2721252526"
+     ],
+     "repere": "37 BD de Marseille, face collège Notre Dame D’Afrique",
+     "lat": 5.27328,
+     "lon": -3.97599
+    },
+    {
+     "nom": "Pharmacie Sainte Anne",
+     "lieu": "marcory",
+     "tel": [
+      "0788883061",
+      "0700000081"
+     ],
+     "repere": "Rue DR Blanchard face au nouveau Siege Rmo, à 100M de la Mosquee",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Grande Pharmacie du Commerce - Platau",
+     "lieu": "plateau",
+     "tel": [
+      "2720223131",
+      "2720321212"
+     ],
+     "repere": "Immeuble l'Ebrien, 24 Av. general de Gaulle",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Malon",
+     "lieu": "port-bouet",
+     "tel": [
+      "2721279614",
+      "0768260040"
+     ],
+     "repere": "",
+     "lat": 5.25992,
+     "lon": -3.96093
+    },
+    {
+     "nom": "Pharmacie Saint Raphaël Archange",
+     "lieu": "port-bouet",
+     "tel": [
+      "0759529874"
+     ],
+     "repere": "Port-Bouet, Irho, rue carrefour Motard près de L’Epp Houphouet Boigny D’Irho",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Lavage",
+     "lieu": "yopougon",
+     "tel": [
+      "0713379776"
+     ],
+     "repere": "",
+     "lat": 5.34069,
+     "lon": -4.07243
+    },
+    {
+     "nom": "Pharmacie les Oliviers",
+     "lieu": "yopougon",
+     "tel": [
+      "2723450962",
+      "0757492300"
+     ],
+     "repere": "",
+     "lat": 5.35307,
+     "lon": -4.06406
+    },
+    {
+     "nom": "Pharmacie Elkanah",
+     "lieu": "yopougon",
+     "tel": [
+      "2723508819",
+      "0141414696"
+     ],
+     "repere": "",
+     "lat": 5.33538,
+     "lon": -4.08776
+    },
+    {
+     "nom": "Pharmacie du Commerce Man",
+     "lieu": "abengourou",
+     "tel": [
+      "2735914738",
+      "0767451823"
+     ],
+     "repere": "Immeuble Nikay face à la Bicici",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "aboisso",
+     "tel": [
+      "2721304063"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sainte Marie Divo",
+     "lieu": "adzope",
+     "tel": [
+      "0799131400",
+      "2735954010"
+     ],
+     "repere": "Route des Scieries en face du Petit Portail du Palais de Justice",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Massan",
+     "lieu": "adzope",
+     "tel": [
+      "2723540342",
+      "0757493853"
+     ],
+     "repere": "Rue du Commerce à côté de la Banque Atlantique",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Djuablin",
+     "lieu": "agnibilekro",
+     "tel": [
+      "2735910336",
+      "0142725228"
+     ],
+     "repere": "",
+     "lat": 7.12897,
+     "lon": -3.2014
+    },
+    {
+     "nom": "Pharmacie Saint Augustin",
+     "lieu": "bouafle",
+     "tel": [
+      "0708251125"
+     ],
+     "repere": "",
+     "lat": 6.98149,
+     "lon": -5.7494
+    },
+    {
+     "nom": "Pharmacie Opriel",
+     "lieu": "bouake",
+     "tel": [
+      "2731602485",
+      "0707078985"
+     ],
+     "repere": "Maternite Air France et de Sopim, Boulangerie de la Paix",
+     "lat": 7.66222,
+     "lon": -5.01824
+    },
+    {
+     "nom": "Pharmacie Abraham",
+     "lieu": "dabou",
+     "tel": [
+      "2723572093"
+     ],
+     "repere": "",
+     "lat": 5.32748,
+     "lon": -4.38789
+    },
+    {
+     "nom": "Pharmacie du Carrefour Labia",
+     "lieu": "daloa",
+     "tel": [
+      "2732784992"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Centrale (Daloa)",
+     "lieu": "daloa",
+     "tel": [
+      "2732782243",
+      "0747475555"
+     ],
+     "repere": "",
+     "lat": 6.88544,
+     "lon": -6.44729
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "divo",
+     "tel": [
+      "2732760075"
+     ],
+     "repere": "",
+     "lat": 5.83975,
+     "lon": -5.35751
+    },
+    {
+     "nom": "Pharmacie Wahon",
+     "lieu": "duekoue",
+     "tel": [
+      "0757029057"
+     ],
+     "repere": "",
+     "lat": 6.74639,
+     "lon": -7.34633
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "gagnoa",
+     "tel": [
+      "2732772262"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie de Guiglo",
+     "lieu": "guiglo",
+     "tel": [
+      "0777098537",
+      "0505938383"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Moderne Hire",
+     "lieu": "hire",
+     "tel": [
+      "0778182418",
+      "0707324138",
+      "0711116775"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Commerce Man",
+     "lieu": "issia",
+     "tel": [
+      "2732770045"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Saint Pio de la Gare",
+     "lieu": "katiola",
+     "tel": [
+      "0707535561",
+      "0172833261"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Principale",
+     "lieu": "korhogo",
+     "tel": [
+      "2736860835"
+     ],
+     "repere": "",
+     "lat": 9.45649,
+     "lon": -5.63222
+    },
+    {
+     "nom": "Pharmacie Odelia",
+     "lieu": "man",
+     "tel": [
+      "2735993527"
+     ],
+     "repere": "",
+     "lat": 7.40171,
+     "lon": -7.55781
+    },
+    {
+     "nom": "Pharmacie Nabenou",
+     "lieu": "san-pedro",
+     "tel": [
+      "2734704483",
+      "0777741813"
+     ],
+     "repere": "En face de la Prefecture de Police, près de Sococe",
+     "lat": 4.74678,
+     "lon": -6.6307
+    }
+   ]
+  },
+  {
+   "debut": "2026-12-19",
+   "fin": "2026-12-25",
+   "source": "AMAT-CI",
+   "url": "https://amatci.tresor.gouv.ci/wp-content/uploads/2026/12/DECEMBRE-2026-Samedi-19-au-Vendredi-25-Decembre-2026.pdf",
+   "pharmacies": [
+    {
+     "nom": "Pharmacie Sainte Anne",
+     "lieu": "abobo",
+     "tel": [
+      "2720247747",
+      "0707873147",
+      "0142366768"
+     ],
+     "repere": "01 02 82 75 87, Abobo Sagbe Celeste, derrière Rail taxi gare",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie de la Cité d'Abobo",
+     "lieu": "abobo",
+     "tel": [
+      "2724390333",
+      "0749368279"
+     ],
+     "repere": "Quartier Sogefiha N'Tanoua près de la cité universitaire et terminus bus Sotra 49",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sarah",
+     "lieu": "adjame",
+     "tel": [
+      "2720390357"
+     ],
+     "repere": "Route Camp Gendarmerie Agban, centre commercial Carine N’ Couture, face quartier Chicane",
+     "lat": 5.35698,
+     "lon": -4.0157
+    },
+    {
+     "nom": "Pharmacie d'Alépé",
+     "lieu": "alepe",
+     "tel": [
+      "0709863383"
+     ],
+     "repere": "",
+     "lat": 5.5015,
+     "lon": -3.66199
+    },
+    {
+     "nom": "Pharmacie An Nasr",
+     "lieu": "anyama",
+     "tel": [
+      "2723559822",
+      "0767482232"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Panacea",
+     "lieu": "bingerville",
+     "tel": [
+      "0711848345",
+      "0546539595"
+     ],
+     "repere": "Bingerville BLVD Dominique Ouattara après cité les Fougères à côté du supermarché Smart Buy Market",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sainte Marie de la Celle",
+     "lieu": "bingerville",
+     "tel": [
+      "0702952431",
+      "0151922591"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Akandje",
+     "lieu": "bingerville",
+     "tel": [
+      "0172750101",
+      "0506391655",
+      "0700779670"
+     ],
+     "repere": "Bingerville Akandje 2 en face du marché non loin des Sociétés Promotions Performers",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Idureil",
+     "lieu": "bingerville",
+     "tel": [
+      "0555740618",
+      "0749379573"
+     ],
+     "repere": "Bingerville Koffikro carrefour Bassamoise non loin de cote D’Ivoire Energie",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Boulevard Y4",
+     "lieu": "cocody",
+     "tel": [
+      "0575374415",
+      "0171236556"
+     ],
+     "repere": "Zone ATCI entre les Deux Ronds Points du nouveau et ancien Camp, à 100 mètres du Garage Cfa",
+     "lat": 5.36346,
+     "lon": -3.94798
+    },
+    {
+     "nom": "Pharmacie les Hortensias",
+     "lieu": "cocody",
+     "tel": [
+      "2722267588",
+      "0749494933"
+     ],
+     "repere": "Riviera Akouedo extension face à la cité ATCI, ancienne route de Bingerville",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sainte Anne d'Abatta",
+     "lieu": "cocody",
+     "tel": [
+      "0505208911",
+      "2724556683"
+     ],
+     "repere": "Akouedo extension, route D’Abatta 400 M avant le carrefour Mondial Beton au carrefour ‘’Cyber’’",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Ephrata",
+     "lieu": "cocody",
+     "tel": [
+      "0575379407",
+      "0777369010"
+     ],
+     "repere": "Prolongement mission Ephrata Riviera carrefour, Abatta à gauche sur la route de la cité Sir",
+     "lat": 5.38265,
+     "lon": -3.93208
+    },
+    {
+     "nom": "Pharmacie Charisma",
+     "lieu": "cocody",
+     "tel": [
+      "0101830309",
+      "2123803177"
+     ],
+     "repere": "Cité des Arts, entre L’école de Gendarmerie et L’Insaac",
+     "lat": 5.34745,
+     "lon": -3.99725
+    },
+    {
+     "nom": "Pharmacie Sainte Agathe",
+     "lieu": "cocody",
+     "tel": [
+      "2722474819"
+     ],
+     "repere": "",
+     "lat": 5.35528,
+     "lon": -3.9613
+    },
+    {
+     "nom": "Pharmacie les Jardins d'Eden",
+     "lieu": "cocody",
+     "tel": [
+      "2722438267",
+      "0779192004",
+      "0101375810"
+     ],
+     "repere": "07 68 78 44 51, Riviera 4, Axe Mpouto-Ciad-Ambassade de Chine, face école Libanaise",
+     "lat": 5.32823,
+     "lon": -3.94328
+    },
+    {
+     "nom": "Pharmacie Espace Sante",
+     "lieu": "cocody",
+     "tel": [
+      "0140450623",
+      "0707585386"
+     ],
+     "repere": "BD Latrille, carrefour route du Zoo",
+     "lat": 5.37775,
+     "lon": -3.99775
+    },
+    {
+     "nom": "Pharmacie Latrille",
+     "lieu": "cocody",
+     "tel": [
+      "2722464004",
+      "0103763040",
+      "0757490840"
+     ],
+     "repere": "",
+     "lat": 5.36172,
+     "lon": -3.9977
+    },
+    {
+     "nom": "Pharmacie Las Palmas",
+     "lieu": "cocody",
+     "tel": [
+      "2722421479",
+      "0101216565"
+     ],
+     "repere": "II Plateaux – Aghien, BD Latrille - carrefour Las Palmas",
+     "lat": 5.38071,
+     "lon": -3.99475
+    },
+    {
+     "nom": "Pharmacie Saint Louis",
+     "lieu": "koumassi",
+     "tel": [
+      "2721360415"
+     ],
+     "repere": "Face Epp, Baradji après zone Remblais entre église ST. Francois & église Prodomo - Ligne bus 05",
+     "lat": 5.29795,
+     "lon": -3.95972
+    },
+    {
+     "nom": "Pharmacie de l'Océan",
+     "lieu": "port-bouet",
+     "tel": [
+      "2721277848"
+     ],
+     "repere": "& rue des Espadons prolongement de la Boulangerie Boe et du CEG, Port Bouet",
+     "lat": 5.257,
+     "lon": -3.96129
+    },
+    {
+     "nom": "Pharmacie Sainte Anne",
+     "lieu": "treichville",
+     "tel": [
+      "2721245741"
+     ],
+     "repere": "Entree marché de Belleville, face station Petro Ivoire",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie de l'Antenne",
+     "lieu": "yopougon",
+     "tel": [
+      "0555758325",
+      "2722451736",
+      "0759043522"
+     ],
+     "repere": "",
+     "lat": 5.33409,
+     "lon": -4.07314
+    },
+    {
+     "nom": "Pharmacie Beyniouah",
+     "lieu": "yopougon",
+     "tel": [
+      "2723460102",
+      "0779338224"
+     ],
+     "repere": "Yopougon Niangon Sud, carrefour du marché, face Banque Sgbci, bus N° 27",
+     "lat": 5.322,
+     "lon": -4.09337
+    },
+    {
+     "nom": "Grande Pharmacie Route de Dabou",
+     "lieu": "yopougon",
+     "tel": [
+      "2523007290"
+     ],
+     "repere": "01 03 13 80 48, Yopougon Niangon Adjamé route de Dabou près du Cimetière Municipal",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Santa Maria d'Azito",
+     "lieu": "yopougon",
+     "tel": [
+      "0714216042"
+     ],
+     "repere": "05 55 16 16 27, 01 71 06 67 61, Yopougon Azito carrefour Callebasse",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "abengourou",
+     "tel": [
+      "2735913009",
+      "0102038717"
+     ],
+     "repere": "",
+     "lat": 6.73118,
+     "lon": -3.48786
+    },
+    {
+     "nom": "Pharmacie Sainte Famille",
+     "lieu": "abengourou",
+     "tel": [
+      "2735913009"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Saint Laurent",
+     "lieu": "adzope",
+     "tel": [
+      "2723540134",
+      "0505000263"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Amira (Ex. Eva)",
+     "lieu": "adzope",
+     "tel": [
+      "2723541171",
+      "2723540007",
+      "0505466444"
+     ],
+     "repere": "Quartier Dioulakro non loin du centre D’enseignement technique",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Avenir Sante",
+     "lieu": "agnibilekro",
+     "tel": [
+      "0140744920"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sainte Rita Sarl-U",
+     "lieu": "bonoua",
+     "tel": [
+      "0101456655"
+     ],
+     "repere": "Carrefour du collège Sainte Rita",
+     "lat": 5.27648,
+     "lon": -3.59752
+    },
+    {
+     "nom": "Pharmacie Fely",
+     "lieu": "bouafle",
+     "tel": [
+      "0151422258"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Nouvelle Pharmacie de l'Alliance",
+     "lieu": "bouafle",
+     "tel": [
+      "0707087957"
+     ],
+     "repere": "",
+     "lat": 6.97975,
+     "lon": -5.745
+    },
+    {
+     "nom": "Pharmacie Fatima",
+     "lieu": "bouake",
+     "tel": [
+      "2721788696",
+      "0747616705",
+      "0707012185"
+     ],
+     "repere": "Dar Es Salam III, route de Katiola gare Kassoum",
+     "lat": 7.72264,
+     "lon": -5.02733
+    },
+    {
+     "nom": "Pharmacie Moderne Kennedy",
+     "lieu": "bouake",
+     "tel": [
+      "2731624204",
+      "0768115469",
+      "0717555076"
+     ],
+     "repere": "Kennedy route de M’Bahiakro entre station Total et Feux Tricolores",
+     "lat": 7.68808,
+     "lon": -5.01096
+    },
+    {
+     "nom": "Pharmacie des Villages",
+     "lieu": "dabou",
+     "tel": [
+      "2723574545"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "dabou",
+     "tel": [
+      "2723574503"
+     ],
+     "repere": "",
+     "lat": 5.32711,
+     "lon": -4.37605
+    },
+    {
+     "nom": "Pharmacie du Progrès (Daloa)",
+     "lieu": "daloa",
+     "tel": [
+      "2732782253"
+     ],
+     "repere": "",
+     "lat": 6.87339,
+     "lon": -6.44865
+    },
+    {
+     "nom": "Pharmacie Aneaud",
+     "lieu": "daloa",
+     "tel": [
+      "2732782828",
+      "0710258353"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Centrale (Daloa)",
+     "lieu": "divo",
+     "tel": [
+      "2732760349"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Fatima",
+     "lieu": "divo",
+     "tel": [
+      "2732763399"
+     ],
+     "repere": "",
+     "lat": 5.82646,
+     "lon": -5.36386
+    },
+    {
+     "nom": "Pharmacie de la Gare de Duekoue",
+     "lieu": "duekoue",
+     "tel": [
+      "0757493830"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Centrale (Daloa)",
+     "lieu": "gagnoa",
+     "tel": [
+      "2732772462"
+     ],
+     "repere": "",
+     "lat": 6.12688,
+     "lon": -5.94695
+    },
+    {
+     "nom": "Pharmacie Sainte Pauline",
+     "lieu": "gagnoa",
+     "tel": [
+      "2732772562",
+      "2732772964",
+      "0101456714"
+     ],
+     "repere": "",
+     "lat": 6.13241,
+     "lon": -5.94326
+    },
+    {
+     "nom": "Phcie Notre Dame de l'Immaculee Conception",
+     "lieu": "gagnoa",
+     "tel": [
+      "2732772488"
+     ],
+     "repere": "Face Clinique Fromager",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché de Grand- Bassam",
+     "lieu": "grand-bassam",
+     "tel": [
+      "2721301813"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Katio",
+     "lieu": "katiola",
+     "tel": [
+      "0150888777",
+      "0707011520"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du 14",
+     "lieu": "korhogo",
+     "tel": [
+      "2736850473"
+     ],
+     "repere": "",
+     "lat": 9.44749,
+     "lon": -5.62662
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "korhogo",
+     "tel": [
+      "2736850274"
+     ],
+     "repere": "",
+     "lat": 9.45869,
+     "lon": -5.63238
+    },
+    {
+     "nom": "Pharmacie du Commerce Man",
+     "lieu": "man",
+     "tel": [
+      "2733793272"
+     ],
+     "repere": "",
+     "lat": 7.40743,
+     "lon": -7.55177
+    },
+    {
+     "nom": "Pharmacie Khianelly",
+     "lieu": "man",
+     "tel": [
+      "0544337460",
+      "2733793682"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Nabenou",
+     "lieu": "san-pedro",
+     "tel": [
+      "2734704483",
+      "0777741813"
+     ],
+     "repere": "En face de la Prefecture de Police, près de Sococe",
+     "lat": 4.74678,
+     "lon": -6.6307
+    },
+    {
+     "nom": "Pharmacie Sainte Marie",
+     "lieu": "san-pedro",
+     "tel": [
+      "0102363638",
+      "0757409350"
+     ],
+     "repere": "Route D’Abidjan, en face de Saf Cacao",
+     "lat": 4.78081,
+     "lon": -6.64733
+    },
+    {
+     "nom": "Pharmacie Sainte Marie",
+     "lieu": "tiassale",
+     "tel": [
+      "0140166200",
+      "0101837332"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie de la Fondation",
+     "lieu": "yamoussoukro",
+     "tel": [
+      "0711331445",
+      "0709884652",
+      "0702834732"
+     ],
+     "repere": "Etage Diaby",
+     "lat": 6.79291,
+     "lon": -5.26966
+    }
+   ]
+  },
+  {
+   "debut": "2026-12-26",
+   "fin": "2027-01-01",
+   "source": "AMAT-CI",
+   "url": "https://amatci.tresor.gouv.ci/wp-content/uploads/2026/12/DECEMBRE-2026-Samedi-26-au-Vendredi-01-Janvier-2027.pdf",
+   "pharmacies": [
+    {
+     "nom": "Pharmacie Résidentiel Abobote",
+     "lieu": "abobo",
+     "tel": [
+      "0705771745",
+      "2724576722",
+      "2724514128",
+      "0705505050"
+     ],
+     "repere": "Abobote entre le Cimetière d'Abobote et le carrefour Samake",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Sogefiha",
+     "lieu": "abobo",
+     "tel": [
+      "2724390051"
+     ],
+     "repere": "Entre commissariat du 15e et station Mobil, bus 41-08-49",
+     "lat": 5.43397,
+     "lon": -4.01248
+    },
+    {
+     "nom": "Pharmacie Carrefour Hma",
+     "lieu": "adjame",
+     "tel": [
+      "0779473922",
+      "0576545214"
+     ],
+     "repere": "Paillet extension, non loin du Zoo carrefour CI",
+     "lat": 5.3766,
+     "lon": -4.00941
+    },
+    {
+     "nom": "Pharmacie du Progrès",
+     "lieu": "adjame",
+     "tel": [
+      "2720371525"
+     ],
+     "repere": "Face église Saint Kizito",
+     "lat": 5.36723,
+     "lon": -4.02164
+    },
+    {
+     "nom": "Pharmacie Gbede",
+     "lieu": "adjame",
+     "tel": [
+      "0758094703"
+     ],
+     "repere": "Boulevard Nangui Abrogoua, face Dispensaire d'Adjamé, non loin du commissariat du 3e arrondissement et du Grand marché",
+     "lat": 5.34754,
+     "lon": -4.02588
+    },
+    {
+     "nom": "Pharmacie d'Alépé",
+     "lieu": "alepe",
+     "tel": [
+      "0709863383"
+     ],
+     "repere": "",
+     "lat": 5.5015,
+     "lon": -3.66199
+    },
+    {
+     "nom": "Pharmacie Akandje",
+     "lieu": "bingerville",
+     "tel": [
+      "0172750101",
+      "0506391655",
+      "0700779670"
+     ],
+     "repere": "Bingerville Akandje 2 en face du marché non loin des Sociétés Promotions Performers",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Akre Albert Assamoi",
+     "lieu": "bingerville",
+     "tel": [
+      "0757136836",
+      "0140952428"
+     ],
+     "repere": "Nouvelle gare Routiere",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Amaryllis",
+     "lieu": "bingerville",
+     "tel": [
+      "0141178292",
+      "2724308608"
+     ],
+     "repere": "Bingerville derrière le jardin botanique. Cités SPIAC, Opes 1, S 3 I, gare de taxi",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Idureil",
+     "lieu": "bingerville",
+     "tel": [
+      "0555740618",
+      "0749379573"
+     ],
+     "repere": "Bingerville Koffikro carrefour Bassamoise non loin de Côte d'Ivoire Energie",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Nissi",
+     "lieu": "bingerville",
+     "tel": [
+      "2722401904",
+      "0787316648",
+      "0758338848"
+     ],
+     "repere": "Cité Feh Kesse sur la nouvelle voie goudronnée, 300 mètres après l'école maternelle la Prunelle",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Panacea",
+     "lieu": "bingerville",
+     "tel": [
+      "0711848345",
+      "0546539595"
+     ],
+     "repere": "Bingerville boulevard Dominique Ouattara après cité les Fougères à côté du supermarché Smart Buy Market",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie 8e Tranche",
+     "lieu": "cocody",
+     "tel": [
+      "2722523490",
+      "0748209078"
+     ],
+     "repere": "Caféiers 6, après la Djibi, route 9e Tranche, face cité BCEAO",
+     "lat": 5.40106,
+     "lon": -3.9779
+    },
+    {
+     "nom": "Pharmacie Arc en Ciel",
+     "lieu": "cocody",
+     "tel": [
+      "2722413390",
+      "2722412067"
+     ],
+     "repere": "II Plateaux rue des Jardins, carrefour commissariat 12e arrondissement",
+     "lat": 5.3742,
+     "lon": -3.99063
+    },
+    {
+     "nom": "Pharmacie du Palm Club",
+     "lieu": "cocody",
+     "tel": [
+      "2722442090",
+      "0778125747"
+     ],
+     "repere": "Complexe Hôtelier Ivoire Palm Club, Boutique Numéro 7",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Dunia",
+     "lieu": "cocody",
+     "tel": [
+      "2722246159",
+      "0779050505"
+     ],
+     "repere": "II Plateaux 7e Tranche, route d'Attoban, 50 mètres commissariat 30e arrondissement",
+     "lat": 5.37447,
+     "lon": -3.98481
+    },
+    {
+     "nom": "Pharmacie Eau Vive",
+     "lieu": "cocody",
+     "tel": [
+      "2722473445",
+      "0758035800"
+     ],
+     "repere": "Route Abatta, carrefour supermarché Ab Center",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Ephrata",
+     "lieu": "cocody",
+     "tel": [
+      "0575379407",
+      "0777369010"
+     ],
+     "repere": "Prolongement mission Ephrata Riviera carrefour, Abatta à gauche sur la route de la cité Sir",
+     "lat": 5.38265,
+     "lon": -3.93208
+    },
+    {
+     "nom": "Pharmacie les Hortensias",
+     "lieu": "cocody",
+     "tel": [
+      "2722267588",
+      "0749494933"
+     ],
+     "repere": "Riviera Akouedo extension face à la cité ATCI, ancienne route de Bingerville",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie les Lauréats",
+     "lieu": "cocody",
+     "tel": [
+      "0584431515"
+     ],
+     "repere": "Riviera Abatta, au rez de chaussée de l'immeuble Sorana, à 50 mètres de l'école Jules Verne, près de la station Shell",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Saint Ambroise",
+     "lieu": "cocody",
+     "tel": [
+      "0707203477",
+      "2722534778"
+     ],
+     "repere": "Mahou à la rue des Bars",
+     "lat": 5.39878,
+     "lon": -3.99431
+    },
+    {
+     "nom": "Pharmacie Saint Raphaël Archange",
+     "lieu": "cocody",
+     "tel": [
+      "2722512575",
+      "0140340894",
+      "0712668574"
+     ],
+     "repere": "Riviera Palmeraie, situé entre le supermarché CDCI et l'école Maci-Canada",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Val d'Oise",
+     "lieu": "cocody",
+     "tel": [
+      "2721760645",
+      "0707006666"
+     ],
+     "repere": "Riviera Palmeraie dans le centre commercial de Kokoh Mall à 400 mètres du nouveau centre hospitalier universitaire (CHU) d'Angré",
+     "lat": 5.39772,
+     "lon": -3.95653
+    },
+    {
+     "nom": "Pharmacie Abya",
+     "lieu": "koumassi",
+     "tel": [
+      "2721286236",
+      "0101012332"
+     ],
+     "repere": "Koumassi Remblais rue du Canal face station Petroci",
+     "lat": 5.30151,
+     "lon": -3.96949
+    },
+    {
+     "nom": "Pharmacie Saint Lucien",
+     "lieu": "koumassi",
+     "tel": [
+      "2721527757",
+      "0759064011"
+     ],
+     "repere": "Koumassi Sicogi III, face dépôt Sotra, dernier arrêt bus 25",
+     "lat": 5.28588,
+     "lon": -3.9542
+    },
+    {
+     "nom": "Pharmacie Sainte Pierre d'angle",
+     "lieu": "koumassi",
+     "tel": [
+      "2722461970",
+      "0705773907"
+     ],
+     "repere": "Koumassi quartier Inch'Allah, rue des Sciences, au RDC de l'immeuble \"la Lune\"",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Longchamp",
+     "lieu": "plateau",
+     "tel": [
+      "2720227598",
+      "2720224362",
+      "2720222373",
+      "0505276877",
+      "0505279649"
+     ],
+     "repere": "Avenue Marchand entre Externat Saint Paul et hôtel Ibis Plateau",
+     "lat": 5.32543,
+     "lon": -4.02245
+    },
+    {
+     "nom": "Pharmacie de l'Océan",
+     "lieu": "port-bouet",
+     "tel": [
+      "2721277848",
+      "2721277943"
+     ],
+     "repere": "Angle avenue Pacifique & rue des Espadons prolongement de la Boulangerie Boe et du collège d'enseignement général (CEG), Port Bouet",
+     "lat": 5.257,
+     "lon": -3.96129
+    },
+    {
+     "nom": "Pharmacie Saint Ambroise",
+     "lieu": "port-bouet",
+     "tel": [
+      "2521006275",
+      "0566019999"
+     ],
+     "repere": "Port Bouet Sogefiha face au stade Seni Fofana",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Nikibel",
+     "lieu": "yopougon",
+     "tel": [
+      "0102217727",
+      "0758499692",
+      "2523001467"
+     ],
+     "repere": "Yopougon Sopim, ancien Bel Air avant carrefour collège Saint Louis zone du marché GFCI face Maquis le « Pitch »",
+     "lat": 5.34646,
+     "lon": -4.06035
+    },
+    {
+     "nom": "Pharmacie Tereza",
+     "lieu": "yopougon",
+     "tel": [
+      "2523012000",
+      "0708768464"
+     ],
+     "repere": "Yopougon Sogefiha « magasin », route Niangon",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "abengourou",
+     "tel": [
+      "2735913009",
+      "0102038717"
+     ],
+     "repere": "Place du Grand marché, à côté de Telecel",
+     "lat": 6.73118,
+     "lon": -3.48786
+    },
+    {
+     "nom": "Pharmacie Sainte Famille",
+     "lieu": "abengourou",
+     "tel": [
+      "2735913009"
+     ],
+     "repere": "Près hôtel le Royaume",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Divine Miséricorde",
+     "lieu": "aboisso",
+     "tel": [
+      "2721304358",
+      "2735962344",
+      "0777060813",
+      "0788589683"
+     ],
+     "repere": "Quartier TP, face Poste",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Amira",
+     "lieu": "adzope",
+     "tel": [
+      "2723541171",
+      "2723540007",
+      "0505466444"
+     ],
+     "repere": "Quartier Dioulakro non loin du centre d'enseignement technique",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie d'Adzopé",
+     "lieu": "adzope",
+     "tel": [
+      "2723541911"
+     ],
+     "repere": "À l'Entree d'Adzopé",
+     "lat": 6.09293,
+     "lon": -3.86402
+    },
+    {
+     "nom": "Pharmacie du Commerce",
+     "lieu": "agboville",
+     "tel": [
+      "2723546040",
+      "0759067957"
+     ],
+     "repere": "",
+     "lat": 5.93024,
+     "lon": -4.21972
+    },
+    {
+     "nom": "Pharmacie Notre Dame de l'Espérance",
+     "lieu": "bouake",
+     "tel": [
+      "2731624357",
+      "0768607579"
+     ],
+     "repere": "Air France 1 entre le Pont Djibo et les Sapeurs Pompiers en face du collège Ruth Fidele, immeuble le Labelle",
+     "lat": 7.68682,
+     "lon": -5.02207
+    },
+    {
+     "nom": "Pharmacie Saint Pierre Nimbo",
+     "lieu": "bouake",
+     "tel": [
+      "2731632263",
+      "0703128171"
+     ],
+     "repere": "Nimbo carrefour Saint Pierre",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Commerce",
+     "lieu": "daloa",
+     "tel": [
+      "2732782082"
+     ],
+     "repere": "",
+     "lat": 6.88611,
+     "lon": -6.44908
+    },
+    {
+     "nom": "Pharmacie Mathe",
+     "lieu": "gagnoa",
+     "tel": [
+      "2732772083"
+     ],
+     "repere": "Cocoville",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Saint Amans",
+     "lieu": "grand-bassam",
+     "tel": [
+      "2721301135"
+     ],
+     "repere": "",
+     "lat": 5.20856,
+     "lon": -3.73461
+    },
+    {
+     "nom": "Pharmacie Katio",
+     "lieu": "katiola",
+     "tel": [
+      "0150888777",
+      "0707011520"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie du Marché",
+     "lieu": "korhogo",
+     "tel": [
+      "2736850274"
+     ],
+     "repere": "",
+     "lat": 9.45869,
+     "lon": -5.63238
+    },
+    {
+     "nom": "Pharmacie du Commerce",
+     "lieu": "man",
+     "tel": [
+      "2733793272"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie Khianelly",
+     "lieu": "man",
+     "tel": [
+      "0544337460",
+      "2733793682"
+     ],
+     "repere": "",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "nom": "Pharmacie des Frontières",
+     "lieu": "odienne",
+     "tel": [
+      "0707849038"
+     ],
+     "repere": "",
+     "lat": 9.50383,
+     "lon": -7.56245
+    },
+    {
+     "nom": "Pharmacie du Lac",
+     "lieu": "san-pedro",
+     "tel": [
+      "2734711569",
+      "0505892232"
+     ],
+     "repere": "Terminus Lac",
+     "lat": 4.74093,
+     "lon": -6.64387
+    },
+    {
+     "nom": "Pharmacie Sainte Claudine",
+     "lieu": "san-pedro",
+     "tel": [
+      "0141665938",
+      "0575602166"
+     ],
+     "repere": "Près de la CNPS et du CCDO",
+     "lat": 4.77095,
+     "lon": -6.64931
+    },
+    {
+     "nom": "Pharmacie Bokosso Nouvelle",
+     "lieu": "sinfra",
+     "tel": [
+      "0757489516",
+      "2734760505"
+     ],
+     "repere": "Rue du Commerce face au super marché King Cash",
+     "lat": 6.62184,
+     "lon": -5.91403
+    },
+    {
+     "nom": "Pharmacie Sainte Rita",
+     "lieu": "soubre",
+     "tel": [
+      "2734725817",
+      "2734725818"
+     ],
+     "repere": "Route du Gabon Résidence Maracana",
+     "lat": null,
+     "lon": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{% macro carte(p, garde=True, commune=True) %}
+<article class="ph{{ ' ph-garde' if garde }}">
+<div class="ph-tete"><h3>{{ p.nom }}</h3>{% if p.km is defined %}<span class="km">{{ ('%.1f' % p.km)|replace('.', ',') }} km</span>{% endif %}</div>
+<p class="ou">{% if commune and p.lieu %}{{ LIEUX[p.lieu][0] }}{% if p.repere %}. {% endif %}{% endif %}{{ p.repere or '' }}</p>
+<div class="gestes">{% if p.tel %}<a class="appel" href="tel:+225{{ p.tel[0] }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 3h3.200l1.700 4.600-2.200 1.700a12 12 0 0 0 5.400 5.400l1.700-2.200L21 14.200v3.200A3.400 3.400 0 0 1 17.400 21 14.800 14.800 0 0 1 3 6.600 3.400 3.400 0 0 1 6.600 3z"/></svg>{{ p.tel[0]|tel }}</a>{% endif %}
+<a class="route" rel="noopener" target="_blank" href="https://www.google.com/maps/{% if p.lat %}dir/?api=1&amp;destination={{ p.lat }},{{ p.lon }}{% else %}search/?api=1&amp;query={{ (p.nom ~ ' ' ~ (LIEUX[p.lieu][0] if p.lieu else '') ~ " Côte d'Ivoire")|urlencode }}{% endif %}">Itinéraire</a></div>
+</article>
+{% endmacro %}
+{% macro etat() %}
+{% if s %}<p class="semaine"><span class="point"></span>Garde du {{ s.debut|jour }} au {{ s.fin|jour(an=True) }}</p>
+{% else %}<p class="semaine perime">La liste de cette semaine n'est pas encore arrivée. <a href="{{ UNPPCI }}" rel="noopener">Voir celle du syndicat des pharmaciens</a></p>{% endif %}
+{% endmacro %}
+{% macro prudence() %}
+<p class="prudence"><strong>Appelez avant de partir.</strong> Cette liste vient de la mutuelle du Trésor (AMAT-CI) : elle ne contient que les pharmacies de son réseau. D'autres peuvent être de garde : voyez la <a href="{{ UNPPCI }}" rel="noopener">liste complète du syndicat des pharmaciens</a>.</p>
+{% endmacro %}
+{% macro localiser(texte='Voir les plus proches') %}
+<div class="loc"><button type="button" class="gros" data-localiser><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.500 7.500 0 0 1 7.500 7.500C19.500 15 12 22 12 22S4.500 15 4.500 9.500A7.500 7.500 0 0 1 12 2zm0 4.700a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/></svg><span>{{ texte }}</span></button>
+<p class="petit" data-message aria-live="polite">Votre téléphone demandera l'accès à votre position. Elle n'est pas envoyée au site.</p></div>
+{% endmacro %}
+{% macro rue() %}{% include 'rue.svg' %}{% endmacro %}
