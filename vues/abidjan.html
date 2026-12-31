@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}{{ titre('Abidjan', s) }}{% endblock %}
+{% block desc %}{% if s %}{{ ici|length }} pharmacies de garde à Abidjan jusqu'au {{ s.fin|jour(an=True) }}, commune par commune : téléphone, repère et itinéraire.{% else %}Pharmacies de garde à Abidjan, commune par commune : Cocody, Yopougon, Abobo, Marcory et les autres.{% endif %}{% endblock %}
+{% block classe %}deux{% endblock %}
+{% block tete %}<script type="application/ld+json">{% set items = [] %}{% for p in ici %}{% set _ = items.append({"@type":"ListItem","position":loop.index,"item":{"@type":"Pharmacy","name":p.nom,"telephone":"+225"~p.tel[0] if p.tel else none,"address":{"@type":"PostalAddress","streetAddress":p.repere,"addressLocality":LIEUX[p.lieu][0],"addressCountry":"CI"}}}) %}{% endfor %}{{ {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pharmacies de garde","item":SITE~"/"},{"@type":"ListItem","position":2,"name":"Abidjan","item":SITE~chemin}]}] + ([{"@type":"ItemList","name":"Pharmacies de garde à Abidjan","numberOfItems":ici|length,"itemListElement":items}] if ici else [])}|tojson }}</script>{% endblock %}
+{% block corps %}
+<div class="carte" data-carte='{{ {"communes": communes}|tojson }}'><div class="fond" aria-hidden="true"></div>{{ m.recherche(True) }}{{ m.credit() }}</div>
+<main id="contenu" class="feuille">
+{{ m.resultats() }}
+<div data-avant><h1>Pharmacies de garde à Abidjan</h1>
+{% if s %}<p class="date"><i></i>Jusqu'au {{ s.fin|jour }}</p>
+{% for x, v in LIEUX.items() if v[5] and compte[x] %}<section class="bloc"><h2><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></h2><ul class="lignes">{% for p in ici if p.lieu == x %}{{ m.ligne(p, False) }}{% endfor %}</ul></section>{% endfor %}
+{{ m.prudence() }}{% else %}{{ m.perime() }}{% endif %}</div>
+{{ m.tous() }}{{ m.bas() }}</main>{% endblock %}

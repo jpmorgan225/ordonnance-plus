@@ -1,12 +1,12 @@
 """Lancer : .venv/bin/python -m unittest discover -s tests"""
-import os, re, sys, unittest
+import html, os, re, sys, unittest
 from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["DATE_TEST"] = "2026-12-31T22:14"
 from fastapi.testclient import TestClient
 import app as A
 c = TestClient(A.app)
-SITE_PAGES = ["/", "/sources"] + [A.lien(x) for x in [*A.LIEUX, *A.QUARTIERS]]
+SITE_PAGES = ["/", "/sources"] + [A.lien(x) for x in ["abidjan", *A.LIEUX, *A.QUARTIERS]]
 
 class Garde(unittest.TestCase):
     def a(self, quand): return patch.dict(os.environ, {"DATE_TEST": quand})
@@ -39,12 +39,14 @@ class Pages(unittest.TestCase):
         titres = set()
         for u in SITE_PAGES:
             r = c.get(u); self.assertEqual(r.status_code, 200, u); self.assertEqual(c.head(u).status_code, 200)
-            t = re.search("<title>(.*?)</title>", r.text).group(1); self.assertNotIn(t, titres); titres.add(t)
+            t = re.search("<title>(.*?)</title>", r.text).group(1); self.assertNotIn(t, titres); titres.add(t); d = re.search('description" content="(.*?)"', r.text).group(1); self.assertLessEqual(len(html.unescape(t)), 62, t); self.assertLessEqual(len(html.unescape(d)), 160, d)
             self.assertEqual(r.text.count("<h1"), 1, u); self.assertIn(f'rel="canonical" href="{A.SITE}{u}"', r.text)
     def test_liens_internes(self):
         vus = set()
         for u in SITE_PAGES: vus |= set(re.findall(r'href="(/[^"]*)"', c.get(u).text))
         for u in vus: self.assertEqual(c.get(u).status_code, 200, u)
+    def test_aucune_page_vide(self):
+        for u in SITE_PAGES[2:]: self.assertIn('ph-garde', c.get(u).text, u)
     def test_plan_et_absente(self):
         self.assertEqual(c.get("/sitemap.xml").text.count("<url>"), len(SITE_PAGES)); self.assertEqual(c.get("/rien").status_code, 404); self.assertEqual(c.get("/pharmacie-de-garde/rien").status_code, 404)
     def test_plus_d_ia(self):

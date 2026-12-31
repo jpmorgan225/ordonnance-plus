@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
-{% block titre %}Nos sources et vos données | Ordonnance+{% endblock %}
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}Nos sources et vos données{% endblock %}
 {% block desc %}D'où viennent les gardes et les positions, et ce que nous faisons de vos données.{% endblock %}
-{% block corps %}<div class="large texte"><h1>Nos sources et vos données</h1>
+{% block corps %}<main id="contenu" class="texte"><a class="rond" href="/" aria-label="Retour à l'accueil">{{ m.ic('retour') }}</a><h1>Nos sources et vos données</h1>
 <h2>Les gardes</h2><p>Elles viennent des listes publiées chaque semaine par l'<a href="https://amatci.tresor.gouv.ci/index.php/pharmacie-de-garde/" rel="noopener">AMAT-CI</a>, la mutuelle du Trésor. Elles contiennent les pharmacies de son réseau, pas toutes celles du pays. La liste complète est publiée par le <a href="{{ UNPPCI }}" rel="noopener">syndicat des pharmaciens privés (UNPPCI)</a>. Quand une semaine est finie, nous retirons sa liste.</p>
 <h2>Les positions</h2><p>© les contributeurs d'<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, licence ODbL. Certaines pharmacies n'y sont pas : nous l'indiquons au lieu d'inventer une distance.</p>
-<h2>Votre position</h2><p>Elle sert à calculer les distances dans votre téléphone. Elle n'est ni envoyée au site ni gardée. Si vous touchez « Itinéraire », Google Maps s'ouvre.</p></div>{% endblock %}
+<h2>Votre position</h2><p>Elle sert à calculer les distances dans votre téléphone. Elle n'est ni envoyée au site ni gardée. Si vous touchez « Itinéraire », Google Maps s'ouvre. La carte vient d'<a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> : pour l'afficher, votre téléphone lui demande le dessin du quartier que vous regardez.</p>{{ m.bas() }}</main>{% endblock %}

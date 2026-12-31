@@ -18,13 +18,31 @@ app = FastAPI(title="Ordonnance+", docs_url=None, redoc_url=None, openapi_url=No
 app.mount("/static", StaticFiles(directory=os.path.join(ICI, "static")), name="static")
 vues = Environment(loader=FileSystemLoader(os.path.join(ICI, "vues")), autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
 JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
+COURTS = "janv. févr. mars avril mai juin juil. août sept. oct. nov. déc.".split()
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 def jour(iso, semaine=True, an=False):
     d = dt.date.fromisoformat(iso)
     return (JOURS[d.weekday()] + " " if semaine else "") + ("1er" if d.day == 1 else str(d.day)) + " " + MOIS[d.month - 1] + (f" {d.year}" if an else "")
 def tel(t): return " ".join(t[i:i + 2] for i in range(0, 10, 2))
+def titre(nom, s):
+    """62 signes au plus : au-delà, Google coupe."""
+    t = f"Pharmacie de garde {nom} aujourd'hui"
+    if s:
+        a, b = (dt.date.fromisoformat(s[k]) for k in ("debut", "fin")); c = lambda d: ("1er" if d.day == 1 else str(d.day)) + " " + COURTS[d.month - 1]
+        plus = f"{t}, {c(a)} au {c(b)}"
+        if len(plus) <= 62: return plus
+    return t
+def resume(noms, debut, fin=" Téléphone et itinéraire."):
+    """160 signes au plus : autant de noms de pharmacies que possible."""
+    d = debut + "."
+    for i in range(1, len(noms) + 1):
+        e = f"{debut} : {', '.join(noms[:i])}."
+        if len(e + fin) > 160: break
+        d = e
+    return d + fin
 vues.filters.update(jour=jour, tel=tel)
+vues.globals.update(titre=titre, resume=resume)
 VERSION = str(int(max(os.path.getmtime(os.path.join(ICI, "static", f)) for f in ("site.css", "site.js"))))
 vues.globals.update(SITE=SITE, V=VERSION, UNPPCI=UNPPCI, LIEUX=LIEUX, QUARTIERS=QUARTIERS)
 
@@ -57,6 +75,10 @@ def page(gabarit, statut=200, cache=300, **k):
     return HTMLResponse(h, statut, {"Cache-Control": f"public, max-age={duree(60)}, s-maxage={duree(cache)}", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin"})
 
 def lien(slug): return f"/pharmacie-de-garde/{slug}"
+def communes():
+    n = compte()
+    return [{"s": x, "n": v[0], "c": n[x], "x": v[3], "y": v[2]} for x, v in LIEUX.items() if v[5] and n[x]]
+
 def compte():
     c = defaultdict(int)
     for p in de_garde(): c[p["lieu"]] += 1
@@ -64,7 +86,14 @@ def compte():
 
 @voir("/")
 async def accueil():
-    return page("accueil.html", chemin="/", garde=de_garde(), compte=compte())
+    return page("accueil.html", chemin="/", garde=de_garde(), compte=compte(), communes=communes())
+
+def point(p, i): return {"i": i, "n": p["nom"], "x": p["lon"], "y": p["lat"]}
+
+@voir("/pharmacie-de-garde/abidjan")
+async def abidjan():
+    ici = [p for p in de_garde() if LIEUX[p["lieu"]][5]]
+    return page("abidjan.html", chemin=lien("abidjan"), ici=ici, compte=compte(), communes=communes())
 
 @voir("/pharmacie-de-garde/{slug}")
 async def lieu(slug: str):
@@ -82,10 +111,14 @@ async def lieu(slug: str):
     else: return page("404.html", 404, chemin="/404")
     vus = {(cle(p["nom"]), p["lieu"]) for p in ici}
     pres = [p for p in proches(de_garde(), lat, lon, 12) if (cle(p["nom"]), p["lieu"]) not in vus and p["km"] < 25][:5]
+    # Ville sans garde connue : on montre les moins loin, avec leur distance, plutôt qu'une page vide.
+    loin = not ici and not pres
+    if loin: pres = [p for p in proches(de_garde(), lat, lon, 3) if p["km"] < 150]
     noms = {cle(p["nom"]) for p in ici}
     autres = [p for p in autres if cle(p["nom"]) not in noms]
     quartiers = [q for q, v in QUARTIERS.items() if v[2] == commune and q != slug]
-    return page("lieu.html", chemin=lien(slug), slug=slug, nom=nom, a=a, ici=ici, pres=pres, autres=autres[:60], total=len(autres), parent=parent, quartiers=quartiers, abidjan=abidjan)
+    return page("lieu.html", chemin=lien(slug), slug=slug, nom=nom, a=a, ici=ici, pres=pres, autres=autres[:60], total=len(autres), parent=parent, quartiers=quartiers, abidjan=abidjan, loin=loin,
+                centre=[lon, lat], points=[point(p, i) for i, p in enumerate(ici + pres) if p["lat"]])
 
 @voir("/pharmacie-de-garde")
 async def tous(): return RedirectResponse("/", 301)
@@ -105,7 +138,7 @@ async def robots(): return PlainTextResponse(f"User-agent: *\nAllow: /\n\nSitema
 
 @voir("/sitemap.xml")
 async def plan():
-    u = [("/", GARDE["maj"])] + [(lien(x), GARDE["maj"]) for x in [*LIEUX, *QUARTIERS]] + [("/sources", None)]
+    u = [("/", GARDE["maj"])] + [(lien(x), GARDE["maj"]) for x in ["abidjan", *LIEUX, *QUARTIERS]] + [("/sources", None)]
     x = "".join(f"<url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in u)
     return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{x}</urlset>', media_type="application/xml")
 

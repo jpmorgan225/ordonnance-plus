@@ -1,20 +1,25 @@
-{% macro carte(p, garde=True, commune=True) %}
-<article class="ph{{ ' ph-garde' if garde }}">
-<div class="ph-tete"><h3>{{ p.nom }}</h3>{% if p.km is defined %}<span class="km">{{ ('%.1f' % p.km)|replace('.', ',') }} km</span>{% endif %}</div>
-<p class="ou">{% if commune and p.lieu %}{{ LIEUX[p.lieu][0] }}{% if p.repere %}. {% endif %}{% endif %}{{ p.repere or '' }}</p>
-<div class="gestes">{% if p.tel %}<a class="appel" href="tel:+225{{ p.tel[0] }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 3h3.200l1.700 4.600-2.200 1.700a12 12 0 0 0 5.400 5.400l1.700-2.200L21 14.200v3.200A3.400 3.400 0 0 1 17.400 21 14.800 14.800 0 0 1 3 6.600 3.400 3.400 0 0 1 6.600 3z"/></svg>{{ p.tel[0]|tel }}</a>{% endif %}
-<a class="route" rel="noopener" target="_blank" href="https://www.google.com/maps/{% if p.lat %}dir/?api=1&amp;destination={{ p.lat }},{{ p.lon }}{% else %}search/?api=1&amp;query={{ (p.nom ~ ' ' ~ (LIEUX[p.lieu][0] if p.lieu else '') ~ " Côte d'Ivoire")|urlencode }}{% endif %}">Itinéraire</a></div>
-</article>
-{% endmacro %}
-{% macro etat() %}
-{% if s %}<p class="semaine"><span class="point"></span>Garde du {{ s.debut|jour }} au {{ s.fin|jour(an=True) }}</p>
-{% else %}<p class="semaine perime">La liste de cette semaine n'est pas encore arrivée. <a href="{{ UNPPCI }}" rel="noopener">Voir celle du syndicat des pharmaciens</a></p>{% endif %}
+{% macro ic(n) %}<svg aria-hidden="true"><use href="#i-{{ n }}"/></svg>{% endmacro %}
+{% macro route(p) %}https://www.google.com/maps/{% if p.lat %}dir/?api=1&amp;destination={{ p.lat }},{{ p.lon }}{% else %}search/?api=1&amp;query={{ (p.nom ~ ' ' ~ LIEUX[p.lieu][0] ~ " Côte d'Ivoire")|urlencode }}{% endif %}{% endmacro %}
+{% macro ligne(p, commune=True) %}
+<li class="ph ph-garde"><span class="tuile">{{ ic('croix') }}</span><div class="ph-t"><h3>{{ p.nom }}</h3>
+<p>{% if commune %}{{ LIEUX[p.lieu][0] }}{% if p.repere %}. {% endif %}{% endif %}{{ p.repere or '' }}</p>
+<p class="ph-b">{% if p.km is defined %}<b>{{ ('%.1f' % p.km)|replace('.', ',') }} km</b>{% endif %}{% if p.tel %}<span>{{ p.tel[0]|tel }}</span>{% endif %}<a target="_blank" rel="noopener" href="{{ route(p) }}" aria-label="Itinéraire vers {{ p.nom }}">Itinéraire</a></p></div>
+{% if p.tel %}<a class="rond" href="tel:+225{{ p.tel[0] }}" aria-label="Appeler {{ p.nom }}">{{ ic('tel') }}</a>{% endif %}</li>
 {% endmacro %}
 {% macro prudence() %}
-<p class="prudence"><strong>Appelez avant de partir.</strong> Cette liste vient de la mutuelle du Trésor (AMAT-CI) : elle ne contient que les pharmacies de son réseau. D'autres peuvent être de garde : voyez la <a href="{{ UNPPCI }}" rel="noopener">liste complète du syndicat des pharmaciens</a>.</p>
+<p class="prudence"><strong>Appelez avant de partir.</strong> Cette liste est partielle : elle vient de la mutuelle du Trésor (AMAT-CI). D'autres pharmacies peuvent être de garde, voyez la <a href="{{ UNPPCI }}" rel="noopener">liste complète du syndicat</a>.</p>
 {% endmacro %}
-{% macro localiser(texte='Voir les plus proches') %}
-<div class="loc"><button type="button" class="gros" data-localiser><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.500 7.500 0 0 1 7.500 7.500C19.500 15 12 22 12 22S4.500 15 4.500 9.500A7.500 7.500 0 0 1 12 2zm0 4.700a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/></svg><span>{{ texte }}</span></button>
-<p class="petit" data-message aria-live="polite">Votre téléphone demandera l'accès à votre position. Elle n'est pas envoyée au site.</p></div>
+{% macro perime() %}<p class="prudence"><strong>La liste de cette semaine n'est pas encore arrivée.</strong> <a href="{{ UNPPCI }}" rel="noopener">Voir celle du syndicat des pharmaciens</a></p>{% endmacro %}
+{% macro recherche(retour=False) %}
+<div class="haut">{% if retour %}<a class="rond clair" href="/" aria-label="Retour à l'accueil">{{ ic('retour') }}</a>{% endif %}
+<div class="cherche"><label class="champ">{{ ic('loupe') }}<span class="vh">Chercher une commune ou un quartier</span><input type="search" placeholder="Quelle commune ?" autocomplete="off" data-cherche role="combobox" aria-expanded="false" aria-controls="propositions"></label><ul id="propositions" hidden></ul></div>
+<button class="rond" type="button" data-localiser aria-label="Me localiser">{{ ic('ici') }}</button></div>
 {% endmacro %}
-{% macro rue() %}{% include 'rue.svg' %}{% endmacro %}
+{% macro liens(titre, items) %}<h3 class="sous">{{ titre }}</h3><ul class="puces">{% for x, n in items %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ n }}</a></li>{% endfor %}</ul>{% endmacro %}
+{% macro tous() %}<section class="bloc" data-lieux><h2>Toutes les villes</h2>
+<h3 class="sous">Abidjan</h3><ul class="puces"><li><a href="/pharmacie-de-garde/abidjan">Abidjan</a></li>{% for x, v in LIEUX.items() if v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
+<h3 class="sous">Quartiers d'Abidjan</h3><ul class="puces">{% for x, v in QUARTIERS.items() %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
+<h3 class="sous">Le reste du pays</h3><ul class="puces">{% for x, v in LIEUX.items() if not v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul></section>{% endmacro %}
+{% macro bas() %}<footer class="bas"><p><strong>Urgence vitale : SAMU <a href="tel:185">185</a>, pompiers <a href="tel:180">180</a></strong></p><p>Site indépendant, sans lien avec l'État ni l'Ordre des pharmaciens. Il ne remplace pas l'avis d'un pharmacien ou d'un médecin.</p><p><a href="/sources">Nos sources et vos données</a></p></footer>{% endmacro %}
+{% macro resultats() %}<p class="message" data-message aria-live="polite" hidden></p><section id="resultats" data-resultats hidden tabindex="-1"></section>{% endmacro %}
+{% macro credit() %}<p class="osm"><a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a></p>{% endmacro %}

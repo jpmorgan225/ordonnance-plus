@@ -1,3 +1,3 @@
-{% extends 'base.html' %}
-{% block titre %}Page introuvable | Ordonnance+{% endblock %}{% block desc %}Cette page n'existe pas.{% endblock %}
-{% block corps %}<div class="large texte"><h1>Cette page n'existe pas</h1><p><a class="gros" href="/">Voir les pharmacies de garde</a></p></div>{% endblock %}
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}Page introuvable{% endblock %}{% block desc %}Cette page n'existe pas.{% endblock %}
+{% block corps %}<main id="contenu" class="texte"><a class="rond" href="/" aria-label="Retour à l'accueil">{{ m.ic('retour') }}</a><h1>Cette page n'existe pas</h1><p><a class="cta" href="/">Voir les pharmacies de garde</a></p>{{ m.bas() }}</main>{% endblock %}

@@ -90,3 +90,14 @@ s03-garde-fou-pharmacien.
 
 ### Agentic notes
 Fichiers : `static/index.html`.
+
+---
+
+## Story s05-carte-des-gardes : la carte des pharmacies de garde
+
+En tant qu'habitant, je veux voir sur une carte la pharmacie de garde la plus proche, pour l'appeler ou m'y rendre vite.
+
+### Acceptance criteria
+- [x] Carte, recherche et « Voir la plus proche » sur l'accueil.
+- [x] Une page par ville, commune et quartier, plus une page Abidjan.
+- [x] La liste reste utilisable sans carte. Aucune garde finie affichée.

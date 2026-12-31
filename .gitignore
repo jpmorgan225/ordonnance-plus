@@ -9,3 +9,5 @@ killer-saas-docs/
 audio_cache/
 cloudflare/dist/
 .wrangler/
+.venv
+.worktrees/
