@@ -9,8 +9,9 @@ const FIN=document.documentElement.dataset.fin;if(FIN&&!finie(FIN)){const voir=(
 /* ---------- Recherche d'une commune ou d'un quartier ---------- */
 const LIEUX=$$('[data-lieux] a').map(a=>({n:a.textContent,h:a.getAttribute('href'),s:sans(a.textContent)})),NOMS=Object.fromEntries(LIEUX.map(l=>[l.h.split('/').pop(),l.n]));
 {const q=$('[data-cherche]'),u=$('#propositions');if(q){
- const ferme=()=>{u.hidden=true;q.setAttribute('aria-expanded','false')},ouvre=()=>{const v=sans(q.value.trim());if(!v)return ferme();
-  const r=LIEUX.filter(l=>l.s.split(/[ -]/).some(m=>m.startsWith(v))||l.s.startsWith(v)).slice(0,7);u.innerHTML=r.length?r.map(l=>`<li><a href="${l.h}">${esc(l.n)}</a></li>`).join(''):'<li class="rien">Pas encore dans notre liste.</li>';u.hidden=false;q.setAttribute('aria-expanded','true')};
+ const ferme=()=>{u.hidden=true;q.setAttribute('aria-expanded','false')},ouvre=()=>{const v=sans(q.value).replace(/[^a-z0-9]/g,'');if(!v)return ferme();
+  /* « n'dotré », « ndotre » et « n dotre » donnent le même lieu : on compare sans espace, tiret ni apostrophe, depuis chaque mot. */
+  const r=LIEUX.filter(l=>l.s.split(/[^a-z0-9]+/).some((_,i,m)=>m.slice(i).join('').startsWith(v))).slice(0,10);u.innerHTML=r.length?r.map(l=>`<li><a href="${l.h}">${esc(l.n)}</a></li>`).join(''):'<li class="rien">Pas encore dans notre liste.</li>';u.hidden=false;q.setAttribute('aria-expanded','true')};
  q.addEventListener('input',ouvre);q.addEventListener('focus',ouvre);document.addEventListener('click',e=>e.target.closest('.cherche')||ferme());
  $('.cherche').addEventListener('keydown',e=>{const l=$$('a',u),i=l.indexOf(document.activeElement);if(e.key==='Escape'){q.focus();ferme()}else if(e.key==='Enter'&&e.target===q&&!u.hidden&&l[0])location.href=l[0].href;else if(!u.hidden&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();(e.key==='ArrowDown'?l[i+1]||l[0]:l[i-1]||q)?.focus()}})}}
 

@@ -44,7 +44,7 @@ LIEUX = {
     "yamoussoukro": ("Yamoussoukro", "à Yamoussoukro", 6.8276, -5.2893, 12, False),
 }
 
-# Quartiers d'Abidjan très recherchés : slug: (nom, « à … », commune, lat, lon)
+# Quartiers d'Abidjan très recherchés : slug: (nom, « à … », commune, lat, lon, rayon km si ce n'est pas 2,5)
 QUARTIERS = {
     "angre": ("Angré", "à Angré", "cocody", 5.4040, -3.9888),
     "riviera": ("Riviera", "à la Riviera", "cocody", 5.3560, -3.9600),
@@ -69,6 +69,19 @@ QUARTIERS = {
     "gonzagueville": ("Gonzagueville", "à Gonzagueville", "port-bouet", 5.2480, -3.8959),
     "remblais": ("Remblais", "à Remblais", "koumassi", 5.3004, -3.9644),
     "williamsville": ("Williamsville", "à Williamsville", "adjame", 5.3687, -4.0238),
+    # Ajoutés le 2 janvier 2027, positions relevées sur OpenStreetMap. Petits quartiers : 1,5 km, pour ne pas dire « à la Riviera 2 » d'une pharmacie des II Plateaux.
+    "riviera-2": ("Riviera 2", "à la Riviera 2", "cocody", 5.3535, -3.9775, 1.5),
+    "riviera-3": ("Riviera 3", "à la Riviera 3", "cocody", 5.3495, -3.9548, 1.5),
+    "riviera-4": ("Riviera 4", "à la Riviera 4", "cocody", 5.3344, -3.9552, 1.5),
+    "riviera-anono": ("Riviera Anono", "à la Riviera Anono", "cocody", 5.3440, -3.9735, 1.5),
+    "cocody-centre": ("Cocody Centre", "à Cocody Centre", "cocody", 5.3373, -4.0025, 1.5),
+    "angre-chateau": ("Angré Château", "à Angré Château", "cocody", 5.4128, -3.9809, 1.5),
+    "abobo-ndotre": ("Abobo N'Dotré", "à Abobo N'Dotré", "abobo", 5.4434, -4.0697, 1.5),
+    "abobo-akeikoi": ("Abobo Akeikoi", "à Abobo Akeikoi", "abobo", 5.4484, -4.0061, 1.5),
+    "abobo-belleville": ("Abobo Belleville", "à Abobo Belleville", "abobo", 5.4320, -3.9946, 1.5),
+    "abobo-doume": ("Abobo Doumé", "à Abobo Doumé", "attecoube", 5.3091, -4.0401, 1.5),
+    "yopougon-sideci": ("Yopougon Sideci", "à Yopougon Sideci", "yopougon", 5.3263, -4.0819, 1.5),
+    "port-bouet-centre": ("Port-Bouët Centre", "à Port-Bouët Centre", "port-bouet", 5.2574, -3.9640, 1.5),
 }
 
 def sans_accent(s):
@@ -76,6 +89,17 @@ def sans_accent(s):
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", sans_accent(s).lower()).strip("-")
+
+def mots(s):
+    """« PK18 », « Zone 4C », « Riviera III » et « N’Dotré » s'écrivent de plusieurs façons : on les ramène à une seule."""
+    s = re.sub(r"\bn\W+(?=[a-z])", "n", sans_accent(s).lower())
+    return " " + " ".join({"ii": "2", "deux": "2", "iii": "3", "iv": "4"}.get(m, m) for m in re.findall(r"[a-z]+|\d+", s)) + " "
+
+def cite(nom, commune, repere):
+    """Le repère nomme-t-il ce quartier ? Nom entier sans la commune : « 2 » seul ne veut pas dire Riviera 2. « Centre » est trop vague."""
+    q = " " + mots(nom).removeprefix(mots(LIEUX[commune][0])).lstrip()
+    q = re.sub(r"^ riviera (?=[a-z])", " ", q)
+    return q != " centre " and q in mots(repere)
 
 def km(a, b, c, d):
     r = math.radians

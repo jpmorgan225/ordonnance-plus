@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-from outils.lieux import LIEUX, QUARTIERS, cle, km
+from outils.lieux import LIEUX, QUARTIERS, cite, cle, km
 
 load_dotenv()
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -103,11 +103,11 @@ async def lieu(slug: str):
         autres = [p for p in CARTE if p["lieu"] == slug]
         parent = None
     elif slug in QUARTIERS:
-        nom, a, commune, lat, lon = QUARTIERS[slug]; abidjan = True; parent = commune
-        ici = [p for p in proches(de_garde(), lat, lon, 30) if p["km"] <= 2.5]
+        nom, a, commune, lat, lon, *r = QUARTIERS[slug]; rayon = r[0] if r else 2.5; abidjan = True; parent = commune
+        ici = [p for p in proches(de_garde(), lat, lon, 30) if p["km"] <= rayon]
         # Même commune mais position inconnue : on les garde, sans inventer de distance.
-        ici += [p for p in de_garde() if p["lieu"] == commune and p["lat"] is None and nom.split()[-1].lower() in p["repere"].lower()]
-        autres = [p for p in proches(CARTE, lat, lon, 40) if p["km"] <= 2]
+        ici += [p for p in de_garde() if p["lieu"] == commune and p["lat"] is None and cite(nom, commune, p["repere"])]
+        autres = [p for p in proches(CARTE, lat, lon, 40) if p["km"] <= min(2, rayon)]
     else: return page("404.html", 404, chemin="/404")
     vus = {(cle(p["nom"]), p["lieu"]) for p in ici}
     pres = [p for p in proches(de_garde(), lat, lon, 12) if (cle(p["nom"]), p["lieu"]) not in vus and p["km"] < 25][:5]

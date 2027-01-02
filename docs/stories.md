@@ -101,3 +101,17 @@ En tant qu'habitant, je veux voir sur une carte la pharmacie de garde la plus pr
 - [x] Carte, recherche et « Voir la plus proche » sur l'accueil.
 - [x] Une page par ville, commune et quartier, plus une page Abidjan.
 - [x] La liste reste utilisable sans carte. Aucune garde finie affichée.
+
+---
+
+## Story s06-nouveaux-quartiers : douze quartiers d'Abidjan de plus
+
+En tant qu'habitant, je veux une page pour mon quartier, pour voir la pharmacie de garde la plus proche sans chercher dans toute la commune.
+
+### Complexity
+1
+
+### Acceptance criteria
+- [x] Une page pour Riviera 2, 3, 4, Riviera Anono, Cocody Centre, Angré Château, Abobo N'Dotré, Abobo Akeikoi, Abobo Belleville, Abobo Doumé, Yopougon Sideci et Port-Bouët Centre.
+- [x] Chaque page est dans la recherche, la liste des villes, sa commune et le plan du site.
+- [x] Un quartier numéroté ne capte pas les adresses qui contiennent seulement ce chiffre.

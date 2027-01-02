@@ -34,6 +34,39 @@ class Garde(unittest.TestCase):
                 for t in p["tel"]: self.assertRegex(t, r"^(01|05|07|21|25|27)\d{8}$")
                 if p["lat"]: self.assertTrue(4 < p["lat"] < 11 and -9 < p["lon"] < -2, p)
 
+class Quartiers(unittest.TestCase):
+    def test_reperes(self):
+        oui = [("Riviera 2", "cocody", "Riviera 2, face à la gare"), ("Abobo N'Dotré", "abobo", "Carrefour sur L’Axe N’Dotre"), ("Riviera Anono", "cocody", "Marché d'Anono"),
+               ("Abobo PK 18", "abobo", "PK 18, route d'Anyama"), ("Zone 4", "marcory", "Zone 4, rue du Canal"), ("Abatta", "cocody", "Route D’Abatta"),
+               ("Abobo PK 18", "abobo", "Abobo PK18, face station Shell"), ("Zone 4", "marcory", "Zone 4C"), ("Riviera 2", "cocody", "Riviera2"), ("Riviera 3", "cocody", "Riviera III"), ("Abobo N'Dotré", "abobo", "Ndotré"), ("Deux-Plateaux", "cocody", "II Plateaux 7e Tranche")]
+        non = [("Riviera 2", "cocody", "Riviera Palmeraie, 2 rue Ministre"), ("Riviera 3", "cocody", "Riviera 30"), ("Zone 4", "marcory", "à 4 minutes du marché"), ("Abobo PK 18", "abobo", "bus 18"),
+               ("Cocody Centre", "cocody", "près du centre commercial"), ("Port-Bouët Centre", "port-bouet", "Port-Bouet, centre de santé"), ("Angré Château", "cocody", "derrière le château d'eau")]
+        for x in oui: self.assertTrue(A.cite(*x), x)
+        for x in non: self.assertFalse(A.cite(*x), x)
+    def test_communes(self):
+        for q, (nom, a, commune, lat, lon, *_) in A.QUARTIERS.items():
+            self.assertNotIn(q, A.LIEUX); self.assertTrue(A.LIEUX[commune][5], q); self.assertTrue(a.endswith(nom), q)
+            self.assertLess(A.km(lat, lon, *A.LIEUX[commune][2:4]), 9, q)
+
+    def test_centres(self):
+        """Chaque centre est près d'une pharmacie d'OpenStreetMap qui porte le nom du quartier."""
+        for q, nom in {"riviera-2": "Pharmacie de la Riviera 2", "riviera-3": "Pharmacie Riviera III", "abobo-ndotre": "Pharmacie N’Dotré", "abobo-akeikoi": "Pharmacie Route Akeikoi", "abobo-belleville": "Nouvelle Pharmacie Abobo Belleville",
+                       "angre-chateau": "Pharmacie du château Angré", "yopougon-sideci": "Pharmacie Sideci extension", "cocody-centre": "Pharmacie Saint-Jean de Cocody"}.items():
+            d = [A.km(*A.QUARTIERS[q][3:5], p["lat"], p["lon"]) for p in A.CARTE if A.cle(p["nom"]) == A.cle(nom)]
+            self.assertTrue(d, nom); self.assertLess(min(d), 1, q)
+    def test_garde_sans_position(self):
+        """Une garde sans position va dans le quartier que son repère nomme, et dans aucun autre."""
+        p = {"nom": "Pharmacie Essai", "lieu": "abobo", "repere": "Abobo PK18, face station Shell", "tel": ["2720000000"], "lat": None, "lon": None}
+        with patch.object(A, "de_garde", lambda: [p]):
+            vus = [q for q in A.QUARTIERS if "Pharmacie Essai" in c.get(A.lien(q)).text]
+        self.assertEqual(vus, ["abobo-pk18"])
+    def test_rayon(self):
+        """Une pharmacie à 2 km n'est pas « à la Riviera 2 »."""
+        lat, lon = A.QUARTIERS["riviera-2"][3:5]
+        p = {"nom": "Pharmacie Essai", "lieu": "cocody", "repere": "", "tel": ["2720000000"], "lat": lat + 2 / 111, "lon": lon}
+        with patch.object(A, "de_garde", lambda: [p]): h = c.get(A.lien("riviera-2")).text
+        self.assertIn("Aucune pharmacie à la Riviera 2", h); self.assertIn("Pharmacie Essai", h)
+
 class Pages(unittest.TestCase):
     def test_toutes_les_pages(self):
         titres = set()
