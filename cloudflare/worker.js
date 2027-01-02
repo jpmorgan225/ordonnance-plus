@@ -14,6 +14,8 @@ export default {
     const u = new URL(req.url), p = u.pathname;
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Méthode refusée", { status: 405, headers: { Allow: "GET, HEAD" } });
     if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${env.SITE_URL}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
+    // Preuve de propriété demandée par Google Search Console : ne pas retirer.
+    if (p === "/google63876f9d3001dd5c.html") return new Response("google-site-verification: google63876f9d3001dd5c.html", { headers: { "Content-Type": "text/html; charset=utf-8" } });
     if (p === "/pharmacie-de-garde" || p === "/pharmacie-de-garde/") return Response.redirect(u.origin + "/", 301);
     if (p.length > 1 && p.endsWith("/")) return Response.redirect(u.origin + "/" + p.replace(/^\/+|\/+$/g, "") + u.search, 301);
     const lire = f => env.ASSETS.fetch(new Request(u.origin + f));
