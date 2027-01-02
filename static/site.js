@@ -7,7 +7,7 @@ const finie=f=>!f||Date.now()>=Date.parse(f+'T00:00:00Z')+32*36e5;
 const FIN=document.documentElement.dataset.fin;if(FIN&&!finie(FIN)){const voir=()=>finie(FIN)&&location.reload();setInterval(voir,30000);addEventListener('pageshow',voir);document.addEventListener('visibilitychange',voir)}
 
 /* ---------- Recherche d'une commune ou d'un quartier ---------- */
-const LIEUX=$$('[data-lieux] a').map(a=>({n:a.textContent,h:a.getAttribute('href'),s:sans(a.textContent)})),NOMS=Object.fromEntries(LIEUX.map(l=>[l.h.split('/').pop(),l.n]));
+const LIEUX=$$('[data-lieux] a').map(a=>({n:a.textContent,h:a.getAttribute('href'),s:sans(a.textContent+' '+(a.dataset.aussi||''))})),NOMS=Object.fromEntries(LIEUX.map(l=>[l.h.split('/').pop(),l.n]));
 {const q=$('[data-cherche]'),u=$('#propositions');if(q){
  const ferme=()=>{u.hidden=true;q.setAttribute('aria-expanded','false')},ouvre=()=>{const v=sans(q.value).replace(/[^a-z0-9]/g,'');if(!v)return ferme();
   /* « n'dotré », « ndotre » et « n dotre » donnent le même lieu : on compare sans espace, tiret ni apostrophe, depuis chaque mot. */
@@ -39,7 +39,7 @@ function depart(){const d=JSON.parse(boite.dataset.carte);enlever();
  else{const L=$$('[data-avant] .ph');d.points.forEach(p=>marque(epingle(p.n,0,()=>{L[p.i]?.scrollIntoView({behavior:calme?'auto':'smooth',block:'center'})}),[p.x,p.y],{anchor:'bottom',offset:[0,-9]}));cadrer(d.points.length?d.points.map(p=>[p.x,p.y]):[d.centre],d.points.length?14.5:12)}}
 function chargerCarte(){return pretes||=new Promise((ok,non)=>{const s=document.createElement('script');s.src='/static/maplibre.js?v=5';s.onload=ok;s.onerror=non;document.head.append(s)}).then(()=>{
  carte=new maplibregl.Map({container:fond,style:STYLE,center:[-3.99,5.34],zoom:10.5,maxZoom:17,attributionControl:false,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,fadeDuration:0,locale:{'CooperativeGesturesHandler.WindowsHelpText':'Ctrl + molette pour zoomer','CooperativeGesturesHandler.MacHelpText':'⌘ + molette pour zoomer','CooperativeGesturesHandler.MobileHelpText':'Deux doigts pour bouger la carte'}});
- stylePret=new Promise(ok=>carte.once('style.load',ok));carte.touchZoomRotate.disableRotation();fond.removeAttribute('aria-hidden');$('canvas',fond).setAttribute('aria-label','Carte des pharmacies de garde')}).catch(e=>{pretes=null;throw e})}
+ stylePret=new Promise(ok=>carte.once('style.load',ok));carte.touchZoomRotate.disableRotation();fond.removeAttribute('aria-hidden');$('canvas',fond).setAttribute('aria-label','Carte des pharmacies')}).catch(e=>{pretes=null;throw e})}
 let trouve=false;if(boite&&!navigator.connection?.saveData){const go=()=>chargerCarte().then(()=>trouve||depart()).catch(()=>{});addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(go,{timeout:1500}))}
 
 /* ---------- La plus proche ---------- */

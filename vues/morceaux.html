@@ -12,14 +12,15 @@
 {% macro perime() %}<p class="prudence"><strong>La liste de cette semaine n'est pas encore arrivée.</strong> <a href="{{ UNPPCI }}" rel="noopener">Voir celle du syndicat des pharmaciens</a></p>{% endmacro %}
 {% macro recherche(retour=False) %}
 <div class="haut">{% if retour %}<a class="rond clair" href="/" aria-label="Retour à l'accueil">{{ ic('retour') }}</a>{% endif %}
-<div class="cherche"><label class="champ">{{ ic('loupe') }}<span class="vh">Chercher une commune ou un quartier</span><input type="search" placeholder="Quelle commune ?" autocomplete="off" data-cherche role="combobox" aria-expanded="false" aria-controls="propositions"></label><ul id="propositions" hidden></ul></div>
+<div class="cherche"><label class="champ">{{ ic('loupe') }}<span class="vh">Chercher une commune, un quartier ou une pharmacie</span><input type="search" placeholder="Quelle commune ?" autocomplete="off" data-cherche role="combobox" aria-expanded="false" aria-controls="propositions"></label><ul id="propositions" hidden></ul></div>
 <button class="rond" type="button" data-localiser aria-label="Me localiser">{{ ic('ici') }}</button></div>
 {% endmacro %}
 {% macro liens(titre, items) %}<h3 class="sous">{{ titre }}</h3><ul class="puces">{% for x, n in items %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ n }}</a></li>{% endfor %}</ul>{% endmacro %}
 {% macro tous() %}<section class="bloc" data-lieux><h2>Toutes les villes</h2>
 <h3 class="sous">Abidjan</h3><ul class="puces"><li><a href="/pharmacie-de-garde/abidjan">Abidjan</a></li>{% for x, v in LIEUX.items() if v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
 <h3 class="sous">Quartiers d'Abidjan</h3><ul class="puces">{% for x, v in QUARTIERS.items() %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
-<h3 class="sous">Le reste du pays</h3><ul class="puces">{% for x, v in LIEUX.items() if not v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul></section>{% endmacro %}
+<h3 class="sous">Le reste du pays</h3><ul class="puces">{% for x, v in LIEUX.items() if not v[5] %}<li><a href="/pharmacie-de-garde/{{ x }}">{{ v[0] }}</a></li>{% endfor %}</ul>
+<h3 class="sous">Pharmacies souvent cherchées</h3><ul class="puces">{% for x, f in FICHES.items() %}<li><a href="/pharmacie/{{ x }}"{% if f.aussi %} data-aussi="{{ f.aussi }}"{% endif %}>{{ f.nom }}, {{ place(f)[0] }}</a></li>{% endfor %}</ul></section>{% endmacro %}
 {% macro bas() %}<footer class="bas"><p><strong>Urgence vitale : SAMU <a href="tel:185">185</a>, pompiers <a href="tel:180">180</a></strong></p><p>Site indépendant, sans lien avec l'État ni l'Ordre des pharmaciens. Il ne remplace pas l'avis d'un pharmacien ou d'un médecin.</p><p><a href="/sources">Nos sources et vos données</a></p></footer>{% endmacro %}
 {% macro resultats() %}<p class="message" data-message aria-live="polite" hidden></p><section id="resultats" data-resultats hidden tabindex="-1"></section>{% endmacro %}
 {% macro credit() %}<p class="osm"><a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a></p>{% endmacro %}

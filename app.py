@@ -13,6 +13,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.getenv("SITE_URL", "https://pharmacie-de-garde.jpkamara.workers.dev").rstrip("/")
 charge = lambda f: json.load(open(os.path.join(ICI, "data", f), encoding="utf-8"))
 GARDE, CARTE = charge("garde.json"), charge("pharmacies.json")
+# Fiches des pharmacies les plus cherchées. Téléphone et repère : source notée dans chaque fiche. Position : OpenStreetMap.
+FICHES = {f["slug"]: f for f in charge("fiches.json")}
 UNPPCI = "https://www.unppci.org/"
 app = FastAPI(title="Ordonnance+", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=os.path.join(ICI, "static")), name="static")
@@ -41,10 +43,17 @@ def resume(noms, debut, fin=" Téléphone et itinéraire."):
         if len(e + fin) > 160: break
         d = e
     return d + fin
+def place(f): return f.get("ou") or LIEUX[f["lieu"]][:2]
+def titre_fiche(f):
+    t = f"{f['nom']}, {place(f)[0]} : "
+    return next(t + x for x in (("téléphone et itinéraire", "numéro et itinéraire", "téléphone") if f["tel"] else ("adresse et itinéraire", "itinéraire")) if len(t + x) <= 62)
+def resume_fiche(f):
+    d = f"{f['nom']} {place(f)[1]}" + (f" : {tel(f['tel'][0])}. " if f["tel"] else ". ")
+    return next(x for x in (d + f["repere"] + ". Itinéraire et pharmacies de garde à côté.", d + f["repere"] + ".", d + "Itinéraire et pharmacies de garde à côté.") if len(x) <= 160)
 vues.filters.update(jour=jour, tel=tel)
-vues.globals.update(titre=titre, resume=resume)
+vues.globals.update(titre=titre, resume=resume, titre_fiche=titre_fiche, resume_fiche=resume_fiche, place=place)
 VERSION = str(int(max(os.path.getmtime(os.path.join(ICI, "static", f)) for f in ("site.css", "site.js"))))
-vues.globals.update(SITE=SITE, V=VERSION, UNPPCI=UNPPCI, LIEUX=LIEUX, QUARTIERS=QUARTIERS)
+vues.globals.update(SITE=SITE, V=VERSION, UNPPCI=UNPPCI, LIEUX=LIEUX, QUARTIERS=QUARTIERS, FICHES=FICHES)
 
 def voir(chemin): return app.api_route(chemin, methods=["GET", "HEAD"])
 
@@ -75,6 +84,7 @@ def page(gabarit, statut=200, cache=300, **k):
     return HTMLResponse(h, statut, {"Cache-Control": f"public, max-age={duree(60)}, s-maxage={duree(cache)}", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin"})
 
 def lien(slug): return f"/pharmacie-de-garde/{slug}"
+def fiche(slug): return f"/pharmacie/{slug}"
 def communes():
     n = compte()
     return [{"s": x, "n": v[0], "c": n[x], "x": v[3], "y": v[2]} for x, v in LIEUX.items() if v[5] and n[x]]
@@ -120,6 +130,22 @@ async def lieu(slug: str):
     return page("lieu.html", chemin=lien(slug), slug=slug, nom=nom, a=a, ici=ici, pres=pres, autres=autres[:60], total=len(autres), parent=parent, quartiers=quartiers, abidjan=abidjan, loin=loin,
                 centre=[lon, lat], points=[point(p, i) for i, p in enumerate(ici + pres) if p["lat"]])
 
+def garde_de(f):
+    """La fiche dans la liste de la semaine : même téléphone, ou même nom dans la même commune."""
+    noms = {cle(n) for n in (f["nom"], f.get("aussi")) if n}
+    return [p for p in de_garde() if set(p["tel"]) & set(f["tel"]) or (p["lieu"] == f["lieu"] and cle(p["nom"]) in noms)]
+
+@voir("/pharmacie/{slug}")
+async def pharmacie(slug: str):
+    f = FICHES.get(slug)
+    if not f: return page("404.html", 404, chemin="/404")
+    elle = garde_de(f); garde = [p for p in de_garde() if p not in elle]
+    pres = [p for p in proches(garde, f["lat"], f["lon"], 5) if p["km"] < 25]
+    noms = {cle(p["nom"]) for p in garde} | {cle(f["nom"]), cle(f.get("aussi") or f["nom"])}
+    autres = [p for p in proches(CARTE, f["lat"], f["lon"], 20) if p["km"] <= 2 and cle(p["nom"]) not in noms][:8]
+    return page("pharmacie.html", chemin=fiche(slug), f=f, a=place(f)[1], garde=bool(elle), pres=pres, autres=autres)
+
+@voir("/pharmacie")
 @voir("/pharmacie-de-garde")
 async def tous(): return RedirectResponse("/", 301)
 
@@ -138,7 +164,7 @@ async def robots(): return PlainTextResponse(f"User-agent: *\nAllow: /\n\nSitema
 
 @voir("/sitemap.xml")
 async def plan():
-    u = [("/", GARDE["maj"])] + [(lien(x), GARDE["maj"]) for x in ["abidjan", *LIEUX, *QUARTIERS]] + [("/sources", None)]
+    u = [("/", GARDE["maj"])] + [(lien(x), GARDE["maj"]) for x in ["abidjan", *LIEUX, *QUARTIERS]] + [(fiche(x), GARDE["maj"]) for x in FICHES] + [("/sources", None)]
     x = "".join(f"<url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in u)
     return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{x}</urlset>', media_type="application/xml")
 

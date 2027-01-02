@@ -115,3 +115,18 @@ En tant qu'habitant, je veux une page pour mon quartier, pour voir la pharmacie 
 - [x] Une page pour Riviera 2, 3, 4, Riviera Anono, Cocody Centre, Angré Château, Abobo N'Dotré, Abobo Akeikoi, Abobo Belleville, Abobo Doumé, Yopougon Sideci et Port-Bouët Centre.
 - [x] Chaque page est dans la recherche, la liste des villes, sa commune et le plan du site.
 - [x] Un quartier numéroté ne capte pas les adresses qui contiennent seulement ce chiffre.
+
+---
+
+## Story s07-fiches-pharmacies : une fiche pour les pharmacies les plus cherchées
+
+En tant qu'habitant qui cherche une pharmacie par son nom, je veux son téléphone, son adresse et savoir si elle est de garde, pour l'appeler ou aller à une autre.
+
+### Complexity
+3
+
+### Acceptance criteria
+- [x] Neuf fiches à `/pharmacie/<nom>` : Lagunes, Ephrata, Longchamp, Lycée Technique, Synacassci, Azur Dokui, Commerce Plateau, Roxanne, Bonheur.
+- [x] Chaque téléphone a une source écrite sur la fiche. Sans numéro sûr, la fiche le dit.
+- [x] « De garde » s'affiche seulement si la liste de la semaine contient cette pharmacie.
+- [x] Les fiches sont dans la recherche, la liste des lieux et le plan du site.

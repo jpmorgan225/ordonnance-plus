@@ -6,7 +6,7 @@ os.environ["DATE_TEST"] = "2026-12-31T22:14"
 from fastapi.testclient import TestClient
 import app as A
 c = TestClient(A.app)
-SITE_PAGES = ["/", "/sources"] + [A.lien(x) for x in ["abidjan", *A.LIEUX, *A.QUARTIERS]]
+SITE_PAGES = ["/", "/sources"] + [A.lien(x) for x in ["abidjan", *A.LIEUX, *A.QUARTIERS]] + [A.fiche(x) for x in A.FICHES]
 
 class Garde(unittest.TestCase):
     def a(self, quand): return patch.dict(os.environ, {"DATE_TEST": quand})
@@ -67,6 +67,29 @@ class Quartiers(unittest.TestCase):
         with patch.object(A, "de_garde", lambda: [p]): h = c.get(A.lien("riviera-2")).text
         self.assertIn("Aucune pharmacie à la Riviera 2", h); self.assertIn("Pharmacie Essai", h)
 
+class Fiches(unittest.TestCase):
+    def test_donnees(self):
+        for x, f in A.FICHES.items():
+            self.assertIn(f["lieu"], A.LIEUX); self.assertNotIn(x, {*A.LIEUX, *A.QUARTIERS}); self.assertEqual(bool(f["tel"]), bool(f["source"]), x)
+            for t in f["tel"]: self.assertRegex(t, r"^(01|05|07|21|25|27)\d{8}$")
+            noms = {A.cle(n) for n in (f["nom"], f.get("aussi")) if n}
+            self.assertTrue([p for p in A.CARTE if A.cle(p["nom"]) in noms and A.km(f["lat"], f["lon"], p["lat"], p["lon"]) < .05], x)
+    def test_de_garde(self):
+        """« De garde » seulement si la liste de la semaine contient cette pharmacie, et pas une autre du même nom."""
+        f = A.FICHES["lagunes-marcory"]; u = A.fiche(f["slug"])
+        p = lambda **k: {"nom": "Pharmacie Autre", "lieu": "marcory", "repere": "", "tel": ["2720000000"], "lat": None, "lon": None, **k}
+        for q, attendu in [(p(), 0), (p(nom="Pharmacie des Lagunes"), 1), (p(nom="Phcie Lagunes", lieu="koumassi", tel=["0100000000", f["tel"][0]]), 1), (p(nom="Pharmacie des Lagunes", lieu="port-bouet"), 0)]:
+            with patch.object(A, "de_garde", lambda: [q]): h = c.get(u).text
+            self.assertEqual("De garde jusqu'au" in h, bool(attendu), q); self.assertEqual("Pas dans notre liste de garde" in h, not attendu, q)
+        with patch.dict(os.environ, {"DATE_TEST": "2027-02-10T12:00"}):
+            for x in A.FICHES: self.assertNotIn("De garde jusqu'au", c.get(A.fiche(x)).text, x)
+        x = A.FICHES["roxanne-yopougon"]; q = p(nom="Pharmacie Roxane", lieu="yopougon", lat=x["lat"], lon=x["lon"])
+        with patch.object(A, "de_garde", lambda: [q]): h = c.get(A.fiche(x["slug"])).text
+        self.assertIn("De garde jusqu'au", h); self.assertNotIn("De garde à côté", h)
+    def test_sans_numero(self):
+        h = c.get(A.fiche("azur-dokui")).text.split('class="duo"')[1].split("</div>")[0]
+        self.assertNotIn("tel:", h); self.assertIn("Itinéraire", h)
+
 class Pages(unittest.TestCase):
     def test_toutes_les_pages(self):
         titres = set()
@@ -81,7 +104,7 @@ class Pages(unittest.TestCase):
     def test_aucune_page_vide(self):
         for u in SITE_PAGES[2:]: self.assertIn('ph-garde', c.get(u).text, u)
     def test_plan_et_absente(self):
-        self.assertEqual(c.get("/sitemap.xml").text.count("<url>"), len(SITE_PAGES)); self.assertEqual(c.get("/rien").status_code, 404); self.assertEqual(c.get("/pharmacie-de-garde/rien").status_code, 404)
+        self.assertEqual(c.get("/sitemap.xml").text.count("<url>"), len(SITE_PAGES)); self.assertEqual(c.get("/rien").status_code, 404); self.assertEqual(c.get("/pharmacie-de-garde/rien").status_code, 404); self.assertEqual(c.get("/pharmacie/rien").status_code, 404)
     def test_plus_d_ia(self):
         for u in ("/ordonnance", "/api/lire", "/api/key/save", "/api/medicaments"): self.assertEqual(c.post(u).status_code, 404)
 

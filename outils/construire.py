@@ -6,7 +6,7 @@ import app as A
 
 SORTIE = os.path.join(A.ICI, "cloudflare", "dist")
 PAGES = {"/": "accueil.html", "/sources": "sources.html", "/introuvable": "404.html", "/donnees.json": "donnees.json", "/sitemap.xml": "sitemap.xml",
-         **{A.lien(x): f"pharmacie-de-garde/{x}.html" for x in ["abidjan", *A.LIEUX, *A.QUARTIERS]}}
+         **{A.lien(x): f"pharmacie-de-garde/{x}.html" for x in ["abidjan", *A.LIEUX, *A.QUARTIERS]}, **{A.fiche(x): f"pharmacie/{x}.html" for x in A.FICHES}}
 
 def construire(aujourdhui=None):
     auj = (aujourdhui or dt.date.today()).isoformat()

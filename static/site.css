@@ -36,3 +36,5 @@ summary{list-style:none;cursor:pointer;padding:17px 34px 17px 0;font-weight:700;
 @media(min-width:900px){.deux{display:grid;grid-template-columns:480px 1fr}.deux>.feuille{grid-column:1;grid-row:1;margin:0;border-radius:0;padding:34px 34px 34px}.deux>.carte{grid-column:2;grid-row:1;height:100vh}.fond{inset:0}.osm{bottom:12px}.haut{left:24px;right:auto;top:24px;width:430px}.defile{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}.fiches{flex-wrap:wrap;margin-inline:0;padding:0}.fiches button{width:calc(50% - 5px)}h1{font-size:40px}.texte{padding-top:40px}}
 @media(max-width:359px){.tuile{display:none}.cta{font-size:17px;gap:9px;padding:0 12px}.duo .rond{width:58px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.adresse{margin-top:8px;color:var(--doux);font-weight:600}.numeros{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}.numeros a{display:flex;align-items:center;min-height:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.puces li{max-width:100%}.puces a{height:auto;min-height:46px;padding-block:8px;white-space:normal}

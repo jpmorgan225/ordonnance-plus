@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% import 'morceaux.html' as m with context %}
+{% block titre %}{{ titre_fiche(f) }}{% endblock %}
+{% block desc %}{{ resume_fiche(f) }}{% endblock %}
+{% block classe %}deux{% endblock %}
+{% block tete %}<script type="application/ld+json">{% set fiche = {"@type":"Pharmacy","name":f.nom,"address":{"@type":"PostalAddress","streetAddress":f.repere,"addressLocality":LIEUX[f.lieu][0],"addressCountry":"CI"},"geo":{"@type":"GeoCoordinates","latitude":f.lat,"longitude":f.lon}} %}{% if f.tel %}{% set _ = fiche.update({"telephone":"+225"~f.tel[0]}) %}{% endif %}{% if f.aussi %}{% set _ = fiche.update({"alternateName":f.aussi}) %}{% endif %}{{ {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pharmacies de garde","item":SITE~"/"},{"@type":"ListItem","position":2,"name":"Abidjan","item":SITE~"/pharmacie-de-garde/abidjan"},{"@type":"ListItem","position":3,"name":LIEUX[f.lieu][0],"item":SITE~"/pharmacie-de-garde/"~f.lieu},{"@type":"ListItem","position":4,"name":f.nom,"item":SITE~chemin}]},fiche]}|tojson }}</script>{% endblock %}
+{% block corps %}
+<div class="carte" data-carte='{{ {"points": [{"i": -1, "n": f.nom, "x": f.lon, "y": f.lat}], "centre": [f.lon, f.lat]}|tojson }}'><div class="fond" aria-hidden="true"></div>{{ m.recherche(True) }}{{ m.credit() }}</div>
+<main id="contenu" class="feuille">
+{{ m.resultats() }}
+<div data-avant>
+<p class="fil"><a href="/pharmacie-de-garde/abidjan">Abidjan</a><a href="/pharmacie-de-garde/{{ f.lieu }}">{{ LIEUX[f.lieu][0] }}</a></p>
+<h1>{{ f.nom }} {{ a }}</h1>
+<p class="adresse">{{ f.repere }}{% if f.aussi %}. On écrit aussi « {{ f.aussi }} »{% endif %}.</p>
+{% if garde %}<p class="date"><i></i>De garde jusqu'au {{ s.fin|jour }}</p>{% elif s %}<p class="date">Pas dans notre liste de garde cette semaine</p>{% endif %}
+<div class="duo">{% if f.tel %}<a class="cta" href="tel:+225{{ f.tel[0] }}"><i>{{ m.ic('tel') }}</i>{{ f.tel[0]|tel }}</a><a class="rond" target="_blank" rel="noopener" href="{{ m.route(f) }}" aria-label="Itinéraire vers {{ f.nom }}">{{ m.ic('route') }}</a>{% else %}<a class="cta" target="_blank" rel="noopener" href="{{ m.route(f) }}"><i>{{ m.ic('route') }}</i>Itinéraire</a>{% endif %}</div>
+{% if f.tel|length > 1 %}<p class="numeros">{% for t in f.tel[1:] %}<a href="tel:+225{{ t }}">{{ t|tel }}</a>{% endfor %}</p>{% endif %}
+<p class="petit">{% if f.tel %}Téléphone : {{ f.source }}.{% else %}Nous n'avons pas de numéro vérifié pour cette pharmacie.{% endif %} Position : OpenStreetMap. Page indépendante de la pharmacie, horaires non connus.</p>
+{% if not s %}{{ m.perime() }}{% endif %}
+{% if pres %}<h2 class="apres">De garde à côté</h2><ul class="lignes">{% for p in pres %}{{ m.ligne(p) }}{% endfor %}</ul><p class="petit">Distances à vol d'oiseau depuis cette pharmacie.</p>{% endif %}
+{% if s %}{{ m.prudence() }}{% endif %}</div>
+{% if autres %}<section class="bloc"><h2>Les autres pharmacies à côté</h2><p class="petit">Hors de notre liste de garde : à voir en journée.</p>
+<ul class="simples">{% for p in autres %}<li><a rel="noopener" target="_blank" href="{{ m.route(p) }}">{{ p.nom }}</a></li>{% endfor %}</ul></section>{% endif %}
+{{ m.tous() }}{{ m.bas() }}</main>{% endblock %}

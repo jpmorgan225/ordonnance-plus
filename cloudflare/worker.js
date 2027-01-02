@@ -16,7 +16,7 @@ export default {
     if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${env.SITE_URL}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
     // Preuve de propriété demandée par Google Search Console : ne pas retirer.
     if (p === "/google63876f9d3001dd5c.html") return new Response("google-site-verification: google63876f9d3001dd5c.html", { headers: { "Content-Type": "text/html; charset=utf-8" } });
-    if (p === "/pharmacie-de-garde" || p === "/pharmacie-de-garde/") return Response.redirect(u.origin + "/", 301);
+    if (/^\/pharmacie(-de-garde)?\/?$/.test(p)) return Response.redirect(u.origin + "/", 301);
     if (p.length > 1 && p.endsWith("/")) return Response.redirect(u.origin + "/" + p.replace(/^\/+|\/+$/g, "") + u.search, 301);
     const lire = f => env.ASSETS.fetch(new Request(u.origin + f));
     const envoi = (r, f, statut, duree) => new Response(req.method === "HEAD" ? null : r.body, { status: statut, headers: {
@@ -25,7 +25,7 @@ export default {
     if (p === "/slides" || p === "/manifest.webmanifest") { const f = p === "/slides" ? "/slides.html" : "/static" + p; return envoi(await lire(f), f, 200, 3600); }
     if (p === "/favicon.ico") return Response.redirect(u.origin + "/static/icone.png", 302);
     const { cle, reste } = semaine(Date.now()), duree = Math.min(60, reste);
-    const m = p.match(/^\/pharmacie-de-garde\/([a-z0-9-]+)$/), f = FIXES[p] || (m && `pharmacie-de-garde/${m[1]}.html`);
+    const m = p.match(/^\/(pharmacie(?:-de-garde)?\/[a-z0-9-]+)$/), f = FIXES[p] || (m && `${m[1]}.html`);
     for (const s of [cle, "attente"]) {
       if (f) { const r = await lire(`/semaines/${s}/${f}`); if (r.ok) return envoi(r, f, 200, duree); }
       const r = f && s === cle ? null : await lire(`/semaines/${s}/404.html`);
