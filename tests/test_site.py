@@ -90,6 +90,14 @@ class Fiches(unittest.TestCase):
         h = c.get(A.fiche("azur-dokui")).text.split('class="duo"')[1].split("</div>")[0]
         self.assertNotIn("tel:", h); self.assertIn("Itinéraire", h)
 
+class Mesure(unittest.TestCase):
+    def test_visites(self):
+        """Un seul script de mesure par page, avec le jeton, sans retarder la page, et rien quand le jeton est vide."""
+        with patch.dict(A.vues.globals, {"MESURE": "essai"}):
+            for u in ("/", "/sources", A.lien("abobo"), A.fiche("azur-dokui")):
+                h = c.get(u).text; self.assertEqual(h.count("cloudflareinsights.com/beacon"), 1, u); self.assertIn('"token": "essai"', h); self.assertNotIn('src="https://static.cloudflareinsights', h)
+        with patch.dict(A.vues.globals, {"MESURE": ""}): self.assertNotIn("cloudflareinsights", c.get("/").text)
+
 class Pages(unittest.TestCase):
     def test_toutes_les_pages(self):
         titres = set()

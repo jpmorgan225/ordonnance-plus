@@ -130,3 +130,16 @@ En tant qu'habitant qui cherche une pharmacie par son nom, je veux son télépho
 - [x] Chaque téléphone a une source écrite sur la fiche. Sans numéro sûr, la fiche le dit.
 - [x] « De garde » s'affiche seulement si la liste de la semaine contient cette pharmacie.
 - [x] Les fiches sont dans la recherche, la liste des lieux et le plan du site.
+
+---
+
+## Story s08-mesure-audience : compter les visites sans cookie
+
+En tant que propriétaire du site, je veux voir combien de personnes viennent et sur quelles pages, pour suivre la croissance du site.
+
+### Complexity
+1
+
+### Acceptance criteria
+- [x] Chaque page charge Cloudflare Web Analytics, après le reste.
+- [x] Aucun cookie, aucune position envoyée. La page des sources le dit.

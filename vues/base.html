@@ -20,4 +20,6 @@
 <svg hidden><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-ici" viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10.800l7.200 2.500 2.500 7.200z"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M7 3.500H4.500A1.500 1.500 0 0 0 3 5c.5 8.700 7.300 15.500 16 16a1.500 1.500 0 0 0 1.500-1.500V17l-4.700-2-2 2.300A14 14 0 0 1 6.700 10.200L9 8.200z"/></symbol><symbol id="i-croix" viewBox="0 0 24 24"><path d="M8.500 2.500h7v6h6v7h-6v6h-7v-6h-6v-7h6z" fill="currentColor" stroke="none"/></symbol><symbol id="i-retour" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M12 2.800l9.200 9.200-9.200 9.200L2.800 12zM9 14.500v-3h5.500M12.300 9l2.500 2.500-2.500 2.500"/></symbol></svg>
 {% block corps %}{% endblock %}
 <script src="/static/site.js?v={{ V }}" defer></script>
-</body></html>
+{# Ajouté après « load » : si Cloudflare est lent ou bloqué, la carte n'attend pas. #}
+{% if MESURE %}<script>addEventListener('load',()=>{const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon=JSON.stringify({{ {"token": MESURE, "spa": false}|tojson }});document.body.append(s)})</script>
+{% endif %}</body></html>

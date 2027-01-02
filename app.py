@@ -16,6 +16,8 @@ GARDE, CARTE = charge("garde.json"), charge("pharmacies.json")
 # Fiches des pharmacies les plus cherchées. Téléphone et repère : source notée dans chaque fiche. Position : OpenStreetMap.
 FICHES = {f["slug"]: f for f in charge("fiches.json")}
 UNPPCI = "https://www.unppci.org/"
+# Mesure des visites : Cloudflare Web Analytics, sans cookie. Ce jeton est public (il est dans chaque page). Vide : aucune mesure.
+MESURE = os.getenv("MESURE", "2a2ca1d7d55e4fe9aa29a62a0cb428c6")
 app = FastAPI(title="Ordonnance+", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=os.path.join(ICI, "static")), name="static")
 vues = Environment(loader=FileSystemLoader(os.path.join(ICI, "vues")), autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
@@ -53,7 +55,7 @@ def resume_fiche(f):
 vues.filters.update(jour=jour, tel=tel)
 vues.globals.update(titre=titre, resume=resume, titre_fiche=titre_fiche, resume_fiche=resume_fiche, place=place)
 VERSION = str(int(max(os.path.getmtime(os.path.join(ICI, "static", f)) for f in ("site.css", "site.js"))))
-vues.globals.update(SITE=SITE, V=VERSION, UNPPCI=UNPPCI, LIEUX=LIEUX, QUARTIERS=QUARTIERS, FICHES=FICHES)
+vues.globals.update(SITE=SITE, V=VERSION, MESURE=MESURE, UNPPCI=UNPPCI, LIEUX=LIEUX, QUARTIERS=QUARTIERS, FICHES=FICHES)
 
 def voir(chemin): return app.api_route(chemin, methods=["GET", "HEAD"])
 
